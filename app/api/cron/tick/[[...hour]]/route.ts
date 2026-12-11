@@ -1,4 +1,5 @@
 import { runTick } from "@/lib/cron";
+import { refreshReading } from "@/lib/reading";
 
 /**
  * Vercel Cron calls /api/cron/tick/0 … /api/cron/tick/23, one daily job per hour (Hobby plans only
@@ -10,5 +11,13 @@ export async function GET(request: Request) {
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return new Response("Unauthorized", { status: 401 });
   }
-  return Response.json(await runTick(new Date()));
+  const now = new Date();
+  // The reading list refreshes first, on its own: a feed failure must never block reminder emails.
+  let reading: Awaited<ReturnType<typeof refreshReading>> | { error: string };
+  try {
+    reading = await refreshReading(now);
+  } catch (e) {
+    reading = { error: e instanceof Error ? e.message : String(e) };
+  }
+  return Response.json({ ...(await runTick(now)), reading });
 }

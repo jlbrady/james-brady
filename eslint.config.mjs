@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // jamesbrady.dev is public and static: it never touches auth or the database.
   {
-    files: ["app/site/**", "components/site-*", "lib/site/**"],
+    files: ["app/site/**", "components/site-*", "components/reading-carousel.tsx", "lib/site/**"],
     rules: {
       "no-restricted-imports": [
         "error",

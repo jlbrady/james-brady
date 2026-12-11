@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { band, wrap } from "@/components/layout";
+import { ReadingCarousel } from "@/components/reading-carousel";
 import { GameTiles } from "@/components/site-games";
 import { ELSEWHERE } from "@/lib/site/profile";
 import { featuredProjects } from "@/lib/site/projects";
@@ -27,6 +28,8 @@ export default function Home() {
           </h2>
           <GameTiles />
         </section>
+
+        <ReadingCarousel />
 
         <section className="card" aria-labelledby="elsewhere">
           <h2 id="elsewhere" className="kicker text-mut">
