@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Palette and type carried over from reference/phase1-tracker.html */
+@theme {
+  --color-bg: #0b1433;
+  --color-panel: #111c45;
+  --color-cell: #18245c;
+  --color-line: #26357a;
+  --color-ink: #eef1ff;
+  --color-mut: #a7b1dd;
+  --color-full: #f7e463;
+  --color-min: #4fc1c6;
+  --color-blue: #3b4fd8;
+  --color-red: #e8452c;
+  --font-sans: var(--font-text), system-ui, sans-serif;
+  --font-display: var(--font-display-face), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+}
+
+body {
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+* {
+  min-width: 0;
+}
+
+a {
+  color: var(--color-min);
+}
+
+:where(button, a, textarea, summary):focus-visible {
+  outline: 3px solid var(--color-full);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
