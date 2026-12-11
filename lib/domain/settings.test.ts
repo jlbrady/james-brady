@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSettingsForm } from "./settings.ts";
+import { parseGateForm, parseSettingsForm } from "./settings.ts";
 
 const base = {
   reminderEmail: "me@example.com",
@@ -79,5 +79,25 @@ describe("parseSettingsForm", () => {
   it("keeps a slug while the page is off, so switching back on reuses it", () => {
     const r = parseSettingsForm({ ...base, publicSlug: "james" });
     expect(r.ok && r.value).toMatchObject({ publicEnabled: false, publicSlug: "james" });
+  });
+});
+
+describe("parseGateForm", () => {
+  it("reads thresholds and the two manual checks", () => {
+    expect(
+      parseGateForm({ aDays: "10", aStories: "5", bProblems: "40", bDesignRounds: "2", bDesignAverage: "3.5", resumeUpdated: "on" }),
+    ).toEqual({
+      ok: true,
+      value: {
+        gateThresholds: { aDays: 10, aStories: 5, bProblems: 40, bDesignRounds: 2, bDesignAverage: 3.5 },
+        resumeUpdated: true,
+        phase2Started: false,
+      },
+    });
+  });
+  it("keeps numbers in range", () => {
+    const r = parseGateForm({ aDays: "40", aStories: "x", bProblems: "59", bDesignRounds: "0", bDesignAverage: "4.5" });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(Object.keys(r.errors).sort()).toEqual(["aDays", "aStories", "bDesignAverage", "bDesignRounds", "bProblems"]);
   });
 });

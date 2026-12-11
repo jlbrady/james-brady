@@ -5,6 +5,7 @@ import {
   index,
   integer,
   jsonb,
+  real,
   pgEnum,
   pgTable,
   primaryKey,
@@ -20,6 +21,8 @@ const isDay = (col: unknown) => sql`${col} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'`;
 export const itemKind = pgEnum("item_kind", ["problem", "design"]);
 export const dayKind = pgEnum("day_kind", ["full", "min"]);
 export const outcome = pgEnum("outcome", ["solved", "needed_help", "resolved"]);
+export const mockKind = pgEnum("mock_kind", ["coding", "design", "behavioral"]);
+export const mockSource = pgEnum("mock_source", ["self", "peer", "interviewing.io", "formation", "other"]);
 export const emailKind = pgEnum("email_kind", ["evening", "morning_after", "checkin", "partner"]);
 
 export const planItems = pgTable(
@@ -126,6 +129,12 @@ export const settings = pgTable(
     partnerEnabled: boolean("partner_enabled").notNull().default(false),
     partnerEmail: text("partner_email"),
     partnerTime: text("partner_time").notNull().default("20:00"),
+    gateThresholds: jsonb("gate_thresholds")
+      .$type<{ aDays: number; aStories: number; bProblems: number; bDesignRounds: number; bDesignAverage: number }>()
+      .notNull()
+      .default({ aDays: 12, aStories: 5, bProblems: 45, bDesignRounds: 2, bDesignAverage: 3 }),
+    resumeUpdated: boolean("resume_updated").notNull().default(false),
+    phase2Started: boolean("phase2_started").notNull().default(false),
   },
   (t) => [check("settings_single_row", sql`${t.id} = 1`), uniqueIndex("settings_public_slug").on(t.publicSlug)],
 );
@@ -147,4 +156,37 @@ export const magicLinks = pgTable("magic_links", {
   day: text("day").notNull(),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
   usedAt: timestamp("used_at", { withTimezone: true }),
+});
+
+/** Mock interviews and timed rounds, scored 1 to 4 on four rubric rows. */
+export const mocks = pgTable(
+  "mocks",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    date: text("date").notNull(),
+    kind: mockKind("kind").notNull(),
+    source: mockSource("source").notNull().default("self"),
+    durationMin: smallint("duration_min"),
+    /** Four rubric rows in RUBRIC order, each 1 to 4. */
+    scores: jsonb("scores").$type<number[]>().notNull(),
+    overall: real("overall").notNull(),
+    notes: text("notes").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [check("mocks_date", isDay(t.date)), check("mocks_overall", sql`${t.overall} between 1 and 4`)],
+);
+
+/** Behavioral answers in STAR form. */
+export const stories = pgTable("stories", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  title: text("title").notNull(),
+  tags: text("tags").notNull().default(""),
+  situation: text("situation").notNull().default(""),
+  task: text("task").notNull().default(""),
+  action: text("action").notNull().default(""),
+  result: text("result").notNull().default(""),
+  ready: boolean("ready").notNull().default(false),
+  /** The story for the time away from work, which Gate A asks for. */
+  timeAway: boolean("time_away").notNull().default(false),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });

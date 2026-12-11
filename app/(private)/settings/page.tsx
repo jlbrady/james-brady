@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GateForm } from "@/components/gate-form";
 import { band, wrap } from "@/components/layout";
 import { SettingsForm } from "@/components/settings-form";
 import { appUrl } from "@/lib/config";
@@ -30,6 +31,9 @@ export default async function SettingsPage() {
             partnerTime: s.partnerTime,
           }}
         />
+        <div className="mt-8">
+          <GateForm initial={{ ...s.gateThresholds, resumeUpdated: s.resumeUpdated, phase2Started: s.phase2Started }} />
+        </div>
       </div>
     </main>
   );

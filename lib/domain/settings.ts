@@ -67,3 +67,30 @@ export function parseSettingsForm(form: Form): SettingsResult {
     },
   };
 }
+
+export type GateSettings = {
+  gateThresholds: { aDays: number; aStories: number; bProblems: number; bDesignRounds: number; bDesignAverage: number };
+  resumeUpdated: boolean;
+  phase2Started: boolean;
+};
+
+/** The apply-gates part of /settings. Ranges follow the plan: 26 planned days, 58 problems, rubric 1 to 4. */
+export function parseGateForm(form: Form): { ok: true; value: GateSettings } | { ok: false; errors: Record<string, string> } {
+  const errors: Record<string, string> = {};
+  const num = (k: string, min: number, max: number, integer = true) => {
+    const v = Number((form[k] ?? "").trim() || NaN);
+    if (!Number.isFinite(v) || v < min || v > max || (integer && !Number.isInteger(v))) {
+      errors[k] = `A number from ${min} to ${max}.`;
+    }
+    return v;
+  };
+  const gateThresholds = {
+    aDays: num("aDays", 1, 26),
+    aStories: num("aStories", 1, 20),
+    bProblems: num("bProblems", 1, 58),
+    bDesignRounds: num("bDesignRounds", 1, 14),
+    bDesignAverage: num("bDesignAverage", 1, 4, false),
+  };
+  if (Object.keys(errors).length) return { ok: false, errors };
+  return { ok: true, value: { gateThresholds, resumeUpdated: form.resumeUpdated === "on", phase2Started: form.phase2Started === "on" } };
+}
