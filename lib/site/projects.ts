@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
       "Kalshi API",
     ],
     links: {
-      live: "https://sillysportsdash.com/",
+      live: "https://sports.jamesbrady.dev",
       repos: [
         { label: "Frontend source", url: "https://github.com/jlbrady/Sports-app-dash" },
         { label: "Research backend source", url: "https://github.com/jlbrady/novig-fair-value-research" },
