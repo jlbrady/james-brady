@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { band, wrap } from "@/components/layout";
+import { GameTiles } from "@/components/site-games";
 import { ELSEWHERE } from "@/lib/site/profile";
 import { featuredProjects } from "@/lib/site/projects";
 
@@ -19,6 +20,13 @@ export default function Home() {
             and TypeScript and exploring prediction markets.
           </p>
         </header>
+
+        <section className="card" aria-labelledby="games">
+          <h2 id="games" className="kicker text-mut">
+            My games
+          </h2>
+          <GameTiles />
+        </section>
 
         <section className="card" aria-labelledby="elsewhere">
           <h2 id="elsewhere" className="kicker text-mut">
