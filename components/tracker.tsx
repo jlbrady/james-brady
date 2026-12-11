@@ -45,7 +45,7 @@ function apply(d: TrackerData, c: Change): TrackerData {
 
 const BANNER: Record<Exclude<Banner, null>, { text: string; tone: string }> = {
   prestart: {
-    text: "Starts Monday, Dec 14. Before then: make a LeetCode account, pick your interview language, and skim the first page of the design guide.",
+    text: "Starts Monday, Dec 14. Before then: make a LeetCode account, pick Python, and skim the first page of the design guide.",
     tone: "bg-[#1a2766]",
   },
   nudge: {

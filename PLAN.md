@@ -335,7 +335,7 @@ The first three affect M0, so settle them before the first Claude Code session. 
 
 - [ ] **Domain and existing site:** which domain, and is the current personal site static? The default puts the tracker on its own subdomain so it cannot break the main site.
 - [ ] **Stack:** Next.js, confirmed Dec 10.
-- [ ] **Interview language:** Python is assumed for coding practice and has not been confirmed.
+- [x] **Interview language:** Python, confirmed Dec 10.
 - [ ] **Public page and partner:** switched on at launch or not, and who the accountability partner is, if anyone (M1).
 - [ ] **Gate A timing:** start applying to no-LeetCode companies in week 4, or wait until Phase 1 ends (M2).
 - [ ] **Search preferences:** location, remote only or not, contract vs full-time priority, target pay (M3).
