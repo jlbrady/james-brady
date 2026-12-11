@@ -10,7 +10,8 @@ export type Project = {
   /** Two or three sentences. */
   description: string;
   tech: string[];
-  links: { live?: string; repo?: string; writeup?: string };
+  /** repos: one entry per public repository, each with a short label. */
+  links: { live?: string; repos?: { label: string; url: string }[]; writeup?: string };
   status: ProjectStatus;
   featured: boolean;
 };
@@ -23,7 +24,13 @@ export const PROJECTS: Project[] = [
     description:
       "It prices Kalshi contracts against a fair value taken from a sharp sportsbook, and flags where the two disagree. It then paper-trades those edges, so I can see whether they hold up before risking anything.",
     tech: ["Python"],
-    links: { live: "https://sillysportsdash.com/" },
+    links: {
+      live: "https://sillysportsdash.com/",
+      repos: [
+        { label: "Frontend source", url: "https://github.com/jlbrady/Sports-app-dash" },
+        { label: "Research backend source", url: "https://github.com/jlbrady/novig-fair-value-research" },
+      ],
+    },
     status: "live",
     featured: true,
   },
@@ -34,7 +41,7 @@ export const PROJECTS: Project[] = [
     description:
       "It tracks daily practice, mock interviews and a job pipeline, and sends reminder emails on a schedule. It's private to me, so the live site needs sign-in, but the code is public.",
     tech: ["Next.js 16", "TypeScript", "Tailwind", "Drizzle", "Postgres", "Auth.js", "Vercel Cron", "Resend", "Vitest"],
-    links: { live: "https://prep.jamesbrady.dev", repo: "https://github.com/jlbrady/james-brady" },
+    links: { live: "https://prep.jamesbrady.dev", repos: [{ label: "Source", url: "https://github.com/jlbrady/james-brady" }] },
     status: "live",
     featured: true,
   },

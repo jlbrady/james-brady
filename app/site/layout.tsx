@@ -5,7 +5,7 @@ import { SiteNav } from "@/components/site-nav";
 // The public site never calls auth() or the database: fail the build if a page turns dynamic.
 export const dynamic = "error";
 
-const description = "PLACEHOLDER: one sentence about James Brady for search results and link previews.";
+const description = "Software engineer focused on full stack systems and the tooling around them.";
 
 // Overrides the tracker's title from app/layout.tsx for everything under app/site/.
 // Kept out of search engines on purpose, like the tracker: robots.txt disallows everything too.

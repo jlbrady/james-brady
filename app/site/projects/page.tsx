@@ -27,7 +27,7 @@ function Status({ status }: { status: ProjectStatus }) {
 function Links({ links }: Pick<Project, "links">) {
   const list = [
     links.live && { href: links.live, label: new URL(links.live).host },
-    links.repo && { href: links.repo, label: "Source" },
+    ...(links.repos ?? []).map((r) => ({ href: r.url, label: r.label })),
     links.writeup && { href: links.writeup, label: "Write-up" },
   ].filter((l): l is { href: string; label: string } => !!l);
   if (list.length === 0) return <p className="text-sm text-mut">No public link yet.</p>;

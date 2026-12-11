@@ -14,9 +14,9 @@ export default function Home() {
       <div className={`${wrap} grid max-w-[900px] gap-10`}>
         <header>
           <h1 className="font-display text-[clamp(44px,9vw,84px)] leading-[1.02] tracking-[-0.03em]">James Brady</h1>
-          {/* PLACEHOLDER: replace with one or two lines about yourself. */}
           <p className="mt-4 max-w-[60ch] text-lg text-mut">
-            Placeholder: one or two lines about who I am and what I work on. I&apos;ll write these myself.
+            Software engineer focused on full stack systems and the tooling around them. Currently building things in Python
+            and TypeScript and exploring prediction markets.
           </p>
         </header>
 

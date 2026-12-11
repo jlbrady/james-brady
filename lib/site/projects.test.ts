@@ -28,7 +28,12 @@ describe("PROJECTS", () => {
 
   it("uses absolute https links", () => {
     for (const { links } of PROJECTS) {
-      for (const url of Object.values(links)) expect(url).toMatch(/^https:\/\//);
+      const urls = [links.live, links.writeup, ...(links.repos ?? []).map((r) => r.url)].filter(Boolean);
+      for (const url of urls) expect(url).toMatch(/^https:\/\//);
     }
+  });
+
+  it("labels every repo link", () => {
+    for (const { links } of PROJECTS) for (const r of links.repos ?? []) expect(r.label.trim()).not.toBe("");
   });
 });
