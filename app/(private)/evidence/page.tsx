@@ -37,6 +37,7 @@ export default async function EvidencePage() {
           <Tile value={`${e.stories.ready} of ${e.stories.target}`} label="Behavioral stories ready" />
         </section>
 
+        {/* Each chart spans four subgrid rows (title, legend, plot, table) so the two line up. */}
         <div className="grid grid-cols-2 gap-3 max-[900px]:grid-cols-1">
           <LineChart
             title="Median minutes per medium, by week"
@@ -87,11 +88,12 @@ export default async function EvidencePage() {
           <h2 id="gates" className="mb-3 font-display text-[28px] tracking-tight">
             Apply gates
           </h2>
+          {/* Each gate spans four subgrid rows (name, title, companies, criteria) so the lists line up. */}
           <div className="grid grid-cols-3 gap-3 max-[1000px]:grid-cols-1">
             {e.gates.map((g) => {
               const met = g.criteria.filter((c) => c.met).length;
               return (
-                <article key={g.id} className="card">
+                <article key={g.id} className="card row-span-4 grid grid-rows-subgrid gap-y-0">
                   <p className="flex items-baseline justify-between gap-2">
                     <span className="font-display text-2xl text-ink">Gate {g.id}</span>
                     <span className={`px-2 py-0.5 text-sm font-semibold ${g.open ? "bg-accent text-white" : "bg-panel text-mut"}`}>

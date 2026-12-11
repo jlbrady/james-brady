@@ -13,7 +13,7 @@ const RULES: [string, string][] = [
     'Mark it "needed help" and it goes on your redo list. Re-solve it from scratch two or three days later. That is how patterns stick.',
   ],
   ["Talk out loud.", "Interviewers grade your reasoning, not just the answer. Narrate even when practising alone."],
-  ["Sunday check-in.", "One line on what went well and what is stuck, in that week’s box below."],
+  ["Sunday check-in.", "Open that week under “The six weeks” and add one line on what went well and what is stuck."],
 ];
 
 

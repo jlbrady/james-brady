@@ -9,6 +9,7 @@ import { publicPath } from "@/lib/routing";
 export const SITE_NAV = [
   { href: "/", label: "James Brady" },
   { href: "/projects", label: "Projects" },
+  { href: "https://prep.jamesbrady.dev", label: "Prep" },
 ] as const;
 
 /** Matches components/nav.tsx: same rule, link styles and active underline. */

@@ -69,10 +69,13 @@ export function LineChart({ title, series, xLabels, yMin, yMax, yTicks, suffix =
   const tipLeft = active === null ? 0 : Math.min(Math.max(x(active) - 70, 0), width - 150);
 
   return (
-    <figure className="card">
-      <figcaption className="mb-2 font-semibold">{title}</figcaption>
-      {series.length >= 2 && (
-        <ul className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-mut" aria-label="Legend">
+    // Four rows: in a grid parent they join it as a subgrid, so charts side by side line up.
+    <figure className="card row-span-4 grid grid-rows-subgrid gap-y-2">
+      <figcaption className="font-semibold">{title}</figcaption>
+      {series.length < 2 ? (
+        <div aria-hidden="true" />
+      ) : (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-mut" aria-label="Legend">
           {series.map((s) => (
             <li key={s.name} className="flex items-center gap-1.5">
               <svg width="18" height="10" aria-hidden="true">
@@ -169,7 +172,7 @@ export function LineChart({ title, series, xLabels, yMin, yMax, yTicks, suffix =
           </>
         )}
       </div>
-      <details className="mt-2 text-sm">
+      <details className="text-sm">
         <summary className="cursor-pointer text-mut">Show as a table</summary>
         <table className="mt-2 w-full text-left">
           <thead>
