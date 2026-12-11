@@ -191,12 +191,12 @@ export const stories = pgTable("stories", {
   action: text("action").notNull().default(""),
   result: text("result").notNull().default(""),
   ready: boolean("ready").notNull().default(false),
-  /** The story for the time away from work, which Gate A asks for. */
-  timeAway: boolean("time_away").notNull().default(false),
+  /** The key story, which Gate A asks for. The column keeps its original name. */
+  keyStory: boolean("time_away").notNull().default(false),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-/** Target companies, seeded from the gate table in PLAN.md. */
+/** Target companies. Seeded from private/seed.json (git-ignored) and edited on the site. */
 export const companies = pgTable("companies", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   name: text("name").notNull().unique(),

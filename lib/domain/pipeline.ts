@@ -38,7 +38,7 @@ export function appliedThisWeek(apps: readonly { appliedOn: Day | null }[], toda
   return { count: apps.filter((a) => a.appliedOn !== null && a.appliedOn >= from && a.appliedOn <= to).length, from, to };
 }
 
-/** The five things to learn on the first recruiter call. PLAN.md names the checklist but not the questions. */
+/** The five things to learn on the first recruiter call. */
 export const RECRUITER_QUESTIONS = [
   { key: "stages", text: "What are the interview stages, in order?" },
   { key: "style", text: "Is the live coding LeetCode-style, or practical work like a code review or small feature?" },
@@ -126,27 +126,52 @@ export function parseApplicationForm(f: Form): Parsed<ApplicationValue> {
   };
 }
 
-const EVIDENCE = "From the Dec 10 low-LeetCode research; still needs a check that it is hiring.";
-const HN = "December HN Who is hiring listing; still needs a check that it is hiring.";
 const RISK: Record<Tier, LeetcodeRisk> = { A: "low", B: "medium", C: "high" };
-const seed = (tier: Tier, evidence: string, names: string[]) =>
-  names.map((name) => ({ name, tier, leetcodeRisk: RISK[tier], evidence }));
+const TIERS: readonly Tier[] = ["A", "B", "C"];
 
-/** Names and tiers from the gate table in PLAN.md. Formats are left blank until checked. */
-export const COMPANY_SEED = [
-  ...seed("A", EVIDENCE, ["PostHog", "Hightouch", "Fly.io", "Automattic", "Doist"]),
-  ...seed("A", HN, ["Brokurz", "Leny"]),
-  ...seed("B", EVIDENCE, ["Shopify", "Stripe", "GitLab", "Zapier", "Grafana Labs", "Nava"]),
-  ...seed("C", EVIDENCE, ["Ramp", "Plaid"]),
-];
+export type CompanySeed = { name: string; tier: Tier; leetcodeRisk: LeetcodeRisk; evidence: string };
+export type Phase2TaskSeed = { id: string; position: number; title: string; note: string };
+export type PrivateSeed = { companies: CompanySeed[]; phase2Tasks: Phase2TaskSeed[] };
 
-export const PHASE2_TASKS = [
-  { id: "calm-rocks", position: 1, title: "Join the calm.rocks waitlist", note: "" },
-  {
-    id: "formation-diagnostic",
-    position: 2,
-    title: "Book the Formation Diagnostic",
-    note: "$199 through Dec 31, then $299. Worth buying early only if it can be scheduled for the week of Jan 25.",
-  },
-  { id: "end-of-phase-mock", position: 3, title: "Book the end-of-phase mock", note: "A real mock in the week of Jan 25 is the outside check for Gate B." },
-];
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const str = (v: unknown, where: string): string => {
+  if (typeof v !== "string") throw new Error(`${where} must be a string`);
+  return v;
+};
+
+/**
+ * The owner's target companies and Phase 2 tasks, from private/seed.json (git-ignored, so the
+ * public repo never names them). Risk follows the tier; formats are left blank until checked.
+ * Throws on a malformed file so a bad seed fails the build instead of seeding junk.
+ */
+export function parsePrivateSeed(json: unknown): PrivateSeed {
+  if (!isObject(json)) throw new Error("private/seed.json must be an object");
+  const companies = (Array.isArray(json.companies) ? json.companies : []).map((c, i): CompanySeed => {
+    const where = `companies[${i}]`;
+    if (!isObject(c)) throw new Error(`${where} must be an object`);
+    const tier = c.tier as Tier;
+    if (!TIERS.includes(tier)) throw new Error(`${where}.tier must be A, B or C`);
+    const name = str(c.name, `${where}.name`).trim();
+    if (!name) throw new Error(`${where}.name is empty`);
+    return { name, tier, leetcodeRisk: RISK[tier], evidence: c.evidence === undefined ? "" : str(c.evidence, `${where}.evidence`) };
+  });
+  const phase2Tasks = (Array.isArray(json.phase2Tasks) ? json.phase2Tasks : []).map((t, i): Phase2TaskSeed => {
+    const where = `phase2Tasks[${i}]`;
+    if (!isObject(t)) throw new Error(`${where} must be an object`);
+    if (typeof t.position !== "number" || !Number.isInteger(t.position)) throw new Error(`${where}.position must be an integer`);
+    return {
+      id: str(t.id, `${where}.id`),
+      position: t.position,
+      title: str(t.title, `${where}.title`),
+      note: t.note === undefined ? "" : str(t.note, `${where}.note`),
+    };
+  });
+  return { companies, phase2Tasks };
+}
+
+/** Company names per tier, for the gate cards. */
+export function namesByTier(rows: readonly { name: string; tier: Tier }[]): Record<Tier, string[]> {
+  const out: Record<Tier, string[]> = { A: [], B: [], C: [] };
+  for (const r of rows) out[r.tier].push(r.name);
+  return out;
+}

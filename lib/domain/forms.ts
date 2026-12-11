@@ -48,7 +48,7 @@ export type StoryValue = {
   action: string;
   result: string;
   ready: boolean;
-  timeAway: boolean;
+  keyStory: boolean;
 };
 
 /** The /stories form. Tags are comma separated and stored normalised. */
@@ -70,7 +70,7 @@ export function parseStoryForm(f: Form): Parsed<StoryValue> {
       action: text(f, "action"),
       result: text(f, "result"),
       ready: f.ready === "on",
-      timeAway: f.timeAway === "on",
+      keyStory: f.keyStory === "on",
     },
   };
 }

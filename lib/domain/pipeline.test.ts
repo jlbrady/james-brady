@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   appliedThisWeek,
-  COMPANY_SEED,
   moveStage,
+  namesByTier,
   nextStepState,
   parseApplicationForm,
   parseCompanyForm,
-  PHASE2_TASKS,
+  parsePrivateSeed,
   RECRUITER_QUESTIONS,
   recruiterProgress,
   STAGES,
@@ -96,14 +96,14 @@ describe("nextStepState", () => {
 describe("parseCompanyForm", () => {
   it("reads a company", () => {
     expect(
-      parseCompanyForm({ name: " PostHog ", tier: "A", leetcodeRisk: "low", format: "Take-home", evidence: "", url: "https://posthog.com/careers", notes: "" }),
+      parseCompanyForm({ name: " Acme ", tier: "A", leetcodeRisk: "low", format: "Take-home", evidence: "", url: "https://acme.example/careers", notes: "" }),
     ).toEqual({
       ok: true,
-      value: { name: "PostHog", tier: "A", leetcodeRisk: "low", format: "Take-home", evidence: "", url: "https://posthog.com/careers", notes: "" },
+      value: { name: "Acme", tier: "A", leetcodeRisk: "low", format: "Take-home", evidence: "", url: "https://acme.example/careers", notes: "" },
     });
   });
   it("needs a name, a tier, a risk and a web address if given", () => {
-    const r = parseCompanyForm({ name: "", tier: "D", leetcodeRisk: "none", url: "posthog" });
+    const r = parseCompanyForm({ name: "", tier: "D", leetcodeRisk: "none", url: "acme" });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(Object.keys(r.errors).sort()).toEqual(["leetcodeRisk", "name", "tier", "url"]);
   });
@@ -144,29 +144,40 @@ describe("parseApplicationForm", () => {
   });
 });
 
-describe("seed lists", () => {
-  it("has the companies named in the plan, with risk following the tier", () => {
-    expect(COMPANY_SEED.map((c) => c.name)).toEqual([
-      "PostHog",
-      "Hightouch",
-      "Fly.io",
-      "Automattic",
-      "Doist",
-      "Brokurz",
-      "Leny",
-      "Shopify",
-      "Stripe",
-      "GitLab",
-      "Zapier",
-      "Grafana Labs",
-      "Nava",
-      "Ramp",
-      "Plaid",
+describe("parsePrivateSeed", () => {
+  it("reads companies with risk following the tier, and Phase 2 tasks", () => {
+    const seed = parsePrivateSeed({
+      companies: [
+        { name: " Acme ", tier: "A", evidence: "Found it" },
+        { name: "Globex", tier: "B" },
+        { name: "Initech", tier: "C" },
+      ],
+      phase2Tasks: [{ id: "book-mock", position: 1, title: "Book a mock" }],
+    });
+    expect(seed.companies).toEqual([
+      { name: "Acme", tier: "A", leetcodeRisk: "low", evidence: "Found it" },
+      { name: "Globex", tier: "B", leetcodeRisk: "medium", evidence: "" },
+      { name: "Initech", tier: "C", leetcodeRisk: "high", evidence: "" },
     ]);
-    const risk = { A: "low", B: "medium", C: "high" };
-    expect(COMPANY_SEED.every((c) => c.leetcodeRisk === risk[c.tier])).toBe(true);
+    expect(seed.phase2Tasks).toEqual([{ id: "book-mock", position: 1, title: "Book a mock", note: "" }]);
   });
-  it("has the three Phase 2 tasks", () => {
-    expect(PHASE2_TASKS.map((t) => t.id)).toEqual(["calm-rocks", "formation-diagnostic", "end-of-phase-mock"]);
+  it("treats missing lists as empty", () => {
+    expect(parsePrivateSeed({})).toEqual({ companies: [], phase2Tasks: [] });
+  });
+  it("refuses a malformed file", () => {
+    expect(() => parsePrivateSeed([])).toThrow();
+    expect(() => parsePrivateSeed({ companies: [{ name: "Acme", tier: "D" }] })).toThrow(/tier/);
+    expect(() => parsePrivateSeed({ companies: [{ name: " ", tier: "A" }] })).toThrow(/empty/);
+    expect(() => parsePrivateSeed({ phase2Tasks: [{ id: "x", position: 1.5, title: "X" }] })).toThrow(/position/);
+  });
+});
+
+describe("namesByTier", () => {
+  it("groups names by tier in the order given", () => {
+    expect(namesByTier([
+      { name: "Acme", tier: "A" },
+      { name: "Initech", tier: "C" },
+      { name: "Hooli", tier: "A" },
+    ])).toEqual({ A: ["Acme", "Hooli"], B: [], C: ["Initech"] });
   });
 });

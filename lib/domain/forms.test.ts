@@ -46,7 +46,7 @@ describe("parseStoryForm", () => {
         action: "A",
         result: "R",
         ready: true,
-        timeAway: false,
+        keyStory: false,
       },
     });
   });

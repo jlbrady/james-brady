@@ -1,3 +1,4 @@
+import type { Tier } from "./pipeline.ts";
 import type { Day } from "./types.ts";
 
 /** Editable in settings. */
@@ -21,9 +22,11 @@ export type GateInput = {
   today: Day;
   planEnd: Day;
   shownUp: number;
-  wayfairWriteupDone: boolean;
+  /** The one-page write-up of a system you built (design topic sd3). */
+  designWriteupDone: boolean;
   storiesReady: number;
-  timeAwayReady: boolean;
+  /** The story marked as the key story is ready. */
+  keyStoryReady: boolean;
   resumeUpdated: boolean;
   /** Problems whose latest attempt is solved (without help) or re-solved. */
   problemsSolved: number;
@@ -33,6 +36,8 @@ export type GateInput = {
   outsideMocks: number;
   phase2Started: boolean;
   thresholds: GateThresholds;
+  /** Company names per tier, from the companies table (never named in source). */
+  companiesByTier: Readonly<Record<Tier, readonly string[]>>;
 };
 
 export type Criterion = { label: string; progress: string; met: boolean };
@@ -45,9 +50,13 @@ const count = (label: string, n: number, target: number): Criterion => ({
   met: n >= target,
 });
 
+/** "Acme, Globex" from the companies table, or "Tier A companies" while the tier is empty. */
+const opensTo = (names: readonly string[], tier: Tier) => (names.length ? names.join(", ") : `Tier ${tier} companies`);
+
 /** The three apply gates, each opening a tier of companies. */
 export function gates(x: GateInput): Gate[] {
   const t = x.thresholds;
+  const c = x.companiesByTier;
   const rounds: Criterion = {
     label: `Timed design rounds: ${t.bDesignRounds} or more, averaging ${t.bDesignAverage} or more`,
     progress: `${x.designRounds} ${x.designRounds === 1 ? "round" : "rounds"}${x.designAverage !== null ? `, average ${x.designAverage}` : ""}`,
@@ -57,20 +66,20 @@ export function gates(x: GateInput): Gate[] {
     {
       id: "A",
       title: "Loops with no LeetCode",
-      opensTo: "PostHog, Hightouch, Fly.io, Automattic, Doist, and December HN listings",
+      opensTo: opensTo(c.A, "A"),
       earliest: "Week 4, about Jan 4",
       criteria: [
         count("Days shown up", x.shownUp, t.aDays),
-        flag("Wayfair Kafka design write-up", x.wayfairWriteupDone),
+        flag("Design write-up of a system you built", x.designWriteupDone),
         count("Behavioral stories ready", x.storiesReady, t.aStories),
-        flag("Story for the time away is ready", x.timeAwayReady),
+        flag("Key story ready", x.keyStoryReady),
         flag("Resume updated", x.resumeUpdated),
       ],
     },
     {
       id: "B",
       title: "Light algorithm content",
-      opensTo: "Shopify, Stripe, GitLab, Zapier, Grafana Labs, Nava",
+      opensTo: opensTo(c.B, "B"),
       earliest: "Late January",
       criteria: [
         flag("Phase 1 done", x.today > x.planEnd),
@@ -82,7 +91,7 @@ export function gates(x: GateInput): Gate[] {
     {
       id: "C",
       title: "Algorithm-heavy loops",
-      opensTo: "Big Tech, Ramp, Plaid and similar",
+      opensTo: opensTo(c.C, "C"),
       earliest: "Phase 2",
       criteria: [flag("Phase 2 program under way", x.phase2Started)],
     },

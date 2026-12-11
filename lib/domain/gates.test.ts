@@ -5,9 +5,9 @@ const base: GateInput = {
   today: "2027-01-05",
   planEnd: "2027-01-24",
   shownUp: 0,
-  wayfairWriteupDone: false,
+  designWriteupDone: false,
   storiesReady: 0,
-  timeAwayReady: false,
+  keyStoryReady: false,
   resumeUpdated: false,
   problemsSolved: 0,
   designRounds: 0,
@@ -15,6 +15,7 @@ const base: GateInput = {
   outsideMocks: 0,
   phase2Started: false,
   thresholds: DEFAULT_THRESHOLDS,
+  companiesByTier: { A: [], B: [], C: [] },
 };
 
 const byId = (input: GateInput) => Object.fromEntries(gates(input).map((g) => [g.id, g]));
@@ -25,9 +26,9 @@ describe("gates", () => {
     expect(g.A.open).toBe(false);
     expect(g.A.criteria.map((c) => [c.label, c.progress, c.met])).toEqual([
       ["Days shown up", "0 of 12", false],
-      ["Wayfair Kafka design write-up", "Not yet", false],
+      ["Design write-up of a system you built", "Not yet", false],
       ["Behavioral stories ready", "0 of 5", false],
-      ["Story for the time away is ready", "Not yet", false],
+      ["Key story ready", "Not yet", false],
       ["Resume updated", "Not yet", false],
     ]);
     expect(g.B.open).toBe(false);
@@ -38,9 +39,9 @@ describe("gates", () => {
     const g = byId({
       ...base,
       shownUp: 12,
-      wayfairWriteupDone: true,
+      designWriteupDone: true,
       storiesReady: 5,
-      timeAwayReady: true,
+      keyStoryReady: true,
       resumeUpdated: true,
     });
     expect(g.A.open).toBe(true);
@@ -64,6 +65,11 @@ describe("gates", () => {
   it("uses the thresholds from settings", () => {
     const g = byId({ ...base, shownUp: 8, thresholds: { ...DEFAULT_THRESHOLDS, aDays: 8 } });
     expect(g.A.criteria[0]).toMatchObject({ progress: "8 of 8", met: true });
+  });
+
+  it("lists each tier's companies from the database, or names the tier while it is empty", () => {
+    const g = byId({ ...base, companiesByTier: { A: ["Acme", "Globex"], B: [], C: ["Initech"] } });
+    expect([g.A.opensTo, g.B.opensTo, g.C.opensTo]).toEqual(["Acme, Globex", "Tier B companies", "Initech"]);
   });
 
   it("opens Gate C once Phase 2 is under way", () => {

@@ -12,7 +12,7 @@ week,kind,id,title,difficulty,url
 1,problem,container-with-most-water,Container With Most Water,M,
 1,design,sd1,"Learn the delivery framework: requirements, entities, API, high-level design, deep dives",,https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery
 1,design,sd2,"Back-of-envelope estimates: requests per second, storage, bandwidth",,https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction
-1,design,sd3,"Write up one Kafka system you built at Wayfair in that format, one page",,
+1,design,sd3,"Write up one Kafka system you built in that format, one page",,
 2,problem,best-time-to-buy-and-sell-stock,Best Time to Buy and Sell Stock,E,
 2,problem,longest-substring-without-repeating-characters,Longest Substring Without Repeating Characters,M,
 2,problem,longest-repeating-character-replacement,Longest Repeating Character Replacement,M,

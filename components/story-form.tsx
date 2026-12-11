@@ -14,7 +14,7 @@ export type StoryInitial = {
   action: string;
   result: string;
   ready: boolean;
-  timeAway: boolean;
+  keyStory: boolean;
 };
 
 const STAR = [
@@ -46,8 +46,8 @@ export function StoryForm({ initial }: { initial: StoryInitial }) {
       <Check name="ready" defaultChecked={initial.ready}>
         Ready: I can tell this in two minutes without notes
       </Check>
-      <Check name="timeAway" defaultChecked={initial.timeAway}>
-        This is the story for my time away from work
+      <Check name="keyStory" defaultChecked={initial.keyStory}>
+        This is my key story
       </Check>
       <SaveRow
         pending={pending}
