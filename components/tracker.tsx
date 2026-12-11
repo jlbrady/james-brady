@@ -2,14 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useOptimistic, useState, useTransition, type ReactNode } from "react";
-import { logDay, markProblem, saveCheckin, setDesignDone } from "@/app/actions";
+import { logDay, markProblem, saveCheckin, setDesignDone, updateAttempt } from "@/app/actions";
 import type { TrackerData } from "@/lib/db/queries";
 import { banner, type Banner } from "@/lib/domain/calendar";
 import { addDays, longDate, shortDate, weekOf } from "@/lib/domain/dates";
 import { WEEKS } from "@/lib/domain/phase1";
-import { problemAction, problemStatuses, redoList } from "@/lib/domain/problems";
+import { latestAttempts, problemAction, redoList } from "@/lib/domain/problems";
+import { checkinOpen } from "@/lib/domain/reminders";
 import { stats } from "@/lib/domain/stats";
-import type { Day, LogKind, Outcome } from "@/lib/domain/types";
+import type { Checkin, Day, LogKind, Outcome } from "@/lib/domain/types";
 import { Calendar } from "./calendar";
 import { band, wrap } from "./layout";
 import { WeekSection } from "./week-section";
@@ -17,7 +18,8 @@ import { WeekSection } from "./week-section";
 type Change =
   | { type: "log"; day: Day; kind: LogKind | "clear" }
   | { type: "problem"; itemId: string; pressed: Outcome; today: Day }
-  | { type: "design"; itemId: string; done: boolean };
+  | { type: "design"; itemId: string; done: boolean }
+  | { type: "attempt"; id: number; patch: { minutes?: number | null; outLoud?: boolean | null } };
 
 /** Mirror of the server actions, applied instantly while the save is in flight. */
 function apply(d: TrackerData, c: Change): TrackerData {
@@ -40,6 +42,8 @@ function apply(d: TrackerData, c: Change): TrackerData {
       const rest = d.designDone.filter((id) => id !== c.itemId);
       return { ...d, designDone: c.done ? [...rest, c.itemId] : rest };
     }
+    case "attempt":
+      return { ...d, attempts: d.attempts.map((a) => (a.seq === c.id ? { ...a, ...c.patch } : a)) };
   }
 }
 
@@ -90,7 +94,8 @@ export function Tracker({ data, today, children }: Props) {
   }
 
   const st = stats(today, view.logs, plan, view.items, view.attempts, view.designDone);
-  const statuses = problemStatuses(view.attempts);
+  const latest = latestAttempts(view.attempts);
+  const savedIds = new Set(data.attempts.map((a) => a.seq));
   const redo = redoList(view.items, view.attempts, today);
   const designDone = new Set(view.designDone);
   const bannerKind = banner(today, view.logs, plan);
@@ -103,9 +108,11 @@ export function Tracker({ data, today, children }: Props) {
     run({ type: "problem", itemId, pressed, today }, () => markProblem(itemId, pressed));
   const tickDesign = (itemId: string, done: boolean) =>
     run({ type: "design", itemId, done }, () => setDesignDone(itemId, done));
-  const saveNote = async (week: number, text: string) => {
+  const editAttempt = (id: number, patch: { minutes?: number | null; outLoud?: boolean | null }) =>
+    run({ type: "attempt", id, patch }, () => updateAttempt(id, patch));
+  const saveNote = async (week: number, c: Checkin) => {
     try {
-      await saveCheckin(week, text);
+      await saveCheckin(week, c);
       return true;
     } catch {
       return false;
@@ -238,9 +245,11 @@ export function Tracker({ data, today, children }: Props) {
               note={w.note}
               firstDay={addDays(plan.start, i * 7)}
               items={view.items.filter((it) => it.week === i + 1)}
-              statuses={statuses}
+              latest={latest}
+              savedIds={savedIds}
               designDone={designDone}
-              checkin={view.checkins[i + 1] ?? ""}
+              checkin={view.checkins[i + 1]}
+              checkinOpen={checkinOpen(i + 1, today, plan, view.checkins[i + 1])}
               open={openWeeks.has(i)}
               onToggle={(open) =>
                 setOpenWeeks((s) => {
@@ -251,8 +260,9 @@ export function Tracker({ data, today, children }: Props) {
                 })
               }
               onProblem={pressProblem}
+              onAttempt={editAttempt}
               onDesign={tickDesign}
-              onCheckin={(text) => saveNote(i + 1, text)}
+              onCheckin={(c) => saveNote(i + 1, c)}
             />
           ))}
         </div>

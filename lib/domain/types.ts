@@ -31,4 +31,15 @@ export type Attempt = {
   outcome: Outcome;
   /** Monotonic order (the row id). The highest seq is the latest attempt. */
   seq: number;
+  minutes?: number | null;
+  outLoud?: boolean | null;
+};
+
+export type Checkin = {
+  wentWell: string;
+  stuck: string;
+  nextWeek: string;
+  confCoding: number | null;
+  confDesign: number | null;
+  confBehavioral: number | null;
 };

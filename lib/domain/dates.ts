@@ -75,3 +75,31 @@ export function shortDate(day: Day): string {
 export function longDate(day: Day): string {
   return `${WEEKDAYS[dayOfWeek(day)]}, ${shortDate(day)}`;
 }
+
+const etClock = new Intl.DateTimeFormat("en-US", {
+  timeZone: TIMEZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+/** The Eastern day and minutes after Eastern midnight at this instant. */
+export function nowET(now: Date): { day: Day; minutes: number } {
+  const p = Object.fromEntries(etClock.formatToParts(now).map((x) => [x.type, x.value]));
+  return { day: `${p.year}-${p.month}-${p.day}`, minutes: Number(p.hour) * 60 + Number(p.minute) };
+}
+
+/** Epoch ms of the midnight in New York that ends this day (handles daylight time). */
+export function etMidnightAfter(day: Day): number {
+  const next = addDays(day, 1);
+  const [y, m, d] = next.split("-").map(Number);
+  for (const offsetHours of [5, 4]) {
+    const t = Date.UTC(y, m - 1, d, offsetHours);
+    const et = nowET(new Date(t));
+    if (et.day === next && et.minutes === 0) return t;
+  }
+  throw new Error(`No Eastern midnight found after ${day}`);
+}

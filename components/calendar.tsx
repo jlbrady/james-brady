@@ -16,8 +16,9 @@ type Props = {
   plan: Plan;
   logs: Logs;
   today: Day;
-  selected: Day;
-  onSelect: (day: Day) => void;
+  selected: Day | null;
+  /** Leave out for a read-only calendar (the public page). */
+  onSelect?: (day: Day) => void;
 };
 
 export function Calendar({ plan, logs, today, selected, onSelect }: Props) {
@@ -40,6 +41,7 @@ export function Calendar({ plan, logs, today, selected, onSelect }: Props) {
           const cls = ["cell", status, day === today && "today", day === selected && "selected"]
             .filter(Boolean)
             .join(" ");
+          const label = `${longDate(day)}${holiday ? `, ${holiday}` : ""}: ${LABEL[status] || "not logged"}`;
           return (
             <Fragment key={day}>
               {dow === 0 && (
@@ -48,16 +50,23 @@ export function Calendar({ plan, logs, today, selected, onSelect }: Props) {
                   <span className="max-[520px]:hidden">{shortDate(day)}</span>
                 </div>
               )}
-              <button
-                type="button"
-                className={cls}
-                aria-pressed={day === selected}
-                aria-label={`${longDate(day)}${holiday ? `, ${holiday}` : ""}: ${LABEL[status] || "not logged"}`}
-                onClick={() => onSelect(day)}
-              >
-                <span>{Number(day.slice(8))}</span>
-                <small>{LABEL[status]}</small>
-              </button>
+              {onSelect ? (
+                <button
+                  type="button"
+                  className={cls}
+                  aria-pressed={day === selected}
+                  aria-label={label}
+                  onClick={() => onSelect(day)}
+                >
+                  <span>{Number(day.slice(8))}</span>
+                  <small>{LABEL[status]}</small>
+                </button>
+              ) : (
+                <div className={`${cls} cursor-default hover:transform-none`} aria-label={label} role="img">
+                  <span>{Number(day.slice(8))}</span>
+                  <small>{LABEL[status]}</small>
+                </div>
+              )}
             </Fragment>
           );
         })}

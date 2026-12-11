@@ -67,11 +67,11 @@ export async function runImport(_prev: ImportState, form: FormData): Promise<Imp
     const written = parsed.checkins.length
       ? await tx
           .insert(checkins)
-          .values(parsed.checkins)
+          .values(parsed.checkins.map((c) => ({ week: c.week, wentWell: c.text })))
           .onConflictDoUpdate({
             target: checkins.week,
-            set: { text: sql`excluded.text`, updatedAt: sql`now()` },
-            setWhere: sql`${checkins.text} = ''`,
+            set: { wentWell: sql`excluded.went_well`, updatedAt: sql`now()` },
+            setWhere: sql`${checkins.wentWell} = '' and ${checkins.stuck} = '' and ${checkins.nextWeek} = ''`,
           })
           .returning({ week: checkins.week })
       : [];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { runImport, type ImportState } from "@/app/import/actions";
+import { runImport, type ImportState } from "@/app/(private)/import/actions";
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 

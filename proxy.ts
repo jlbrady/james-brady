@@ -1,7 +1,8 @@
-// Everything is private: signed-out requests go to the GitHub sign-in page.
-// The `authorized` callback in lib/auth.ts decides. Auth routes and static assets are exempt.
+// Everything is private except: auth routes, the cron tick (checks CRON_SECRET itself),
+// one-tap email links /m/* (the signed token is the authorisation) and the public page /u/*.
+// The `authorized` callback in lib/auth.ts decides the rest.
 export { auth as proxy } from "@/lib/auth";
 
 export const config = {
-  matcher: ["/((?!api/auth|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!api/auth|api/cron/|m/|u/|_next/static|_next/image|favicon.ico).*)"],
 };

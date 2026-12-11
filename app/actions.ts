@@ -7,7 +7,7 @@ import { getDb } from "@/lib/db/client";
 import { attempts, checkins, dayLogs, designDone, planItems } from "@/lib/db/schema";
 import { isValidDay, todayET } from "@/lib/domain/dates";
 import { problemAction } from "@/lib/domain/problems";
-import type { Outcome } from "@/lib/domain/types";
+import type { Checkin, Outcome } from "@/lib/domain/types";
 
 const OUTCOMES: readonly Outcome[] = ["solved", "needed_help", "resolved"];
 
@@ -77,15 +77,42 @@ export async function setDesignDone(itemId: string, done: boolean) {
   revalidatePath("/");
 }
 
-/** Save a week's Sunday check-in text. */
-export async function saveCheckin(week: number, text: string) {
+/** Save a week's structured Sunday check-in. */
+export async function saveCheckin(week: number, c: Checkin) {
   await requireOwner();
   if (!Number.isInteger(week) || week < 1 || week > 6) throw new Error("Bad week");
-  if (typeof text !== "string") throw new Error("Bad text");
-  const value = text.slice(0, 2000);
+  const str = (v: unknown) => (typeof v === "string" ? v.slice(0, 2000) : "");
+  const rating = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 5 ? v : null);
+  const value = {
+    wentWell: str(c?.wentWell),
+    stuck: str(c?.stuck),
+    nextWeek: str(c?.nextWeek),
+    confCoding: rating(c?.confCoding),
+    confDesign: rating(c?.confDesign),
+    confBehavioral: rating(c?.confBehavioral),
+  };
   await getDb()
     .insert(checkins)
-    .values({ week, text: value })
-    .onConflictDoUpdate({ target: checkins.week, set: { text: value, updatedAt: sql`now()` } });
+    .values({ week, ...value })
+    .onConflictDoUpdate({ target: checkins.week, set: { ...value, updatedAt: sql`now()` } });
+  revalidatePath("/");
+}
+
+/** Record how long an attempt took and whether it was talked through out loud. */
+export async function updateAttempt(id: number, patch: { minutes?: number | null; outLoud?: boolean | null }) {
+  await requireOwner();
+  if (!Number.isInteger(id)) throw new Error("Bad attempt");
+  const set: { minutes?: number | null; outLoud?: boolean | null } = {};
+  if ("minutes" in patch) {
+    const m = patch.minutes;
+    if (m !== null && !(typeof m === "number" && Number.isInteger(m) && m >= 1 && m <= 600)) throw new Error("Bad minutes");
+    set.minutes = m;
+  }
+  if ("outLoud" in patch) {
+    if (patch.outLoud !== null && typeof patch.outLoud !== "boolean") throw new Error("Bad out loud");
+    set.outLoud = patch.outLoud;
+  }
+  if (!Object.keys(set).length) return;
+  await getDb().update(attempts).set(set).where(eq(attempts.id, id));
   revalidatePath("/");
 }
