@@ -1,5 +1,5 @@
-import { isValidDay } from "./dates";
-import type { Day, ItemKind, LogKind, Outcome } from "./types";
+import { isValidDay } from "./dates.ts";
+import type { Day, ItemKind, LogKind, Outcome } from "./types.ts";
 
 export type ImportResult =
   | {

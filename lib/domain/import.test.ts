@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseTrackerJson } from "./import";
+import { parseTrackerJson } from "./import.ts";
 
 const items = [
   { id: "two-sum", kind: "problem" as const },

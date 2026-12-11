@@ -1,4 +1,4 @@
-import type { Day, Plan } from "./types";
+import type { Day, Plan } from "./types.ts";
 
 export const TIMEZONE = "America/New_York";
 

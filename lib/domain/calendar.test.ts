@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { banner, dayKind, dayStatus } from "./calendar";
-import { planDays } from "./dates";
-import { full, PLAN } from "./fixtures";
+import { banner, dayKind, dayStatus } from "./calendar.ts";
+import { planDays } from "./dates.ts";
+import { full, PLAN } from "./fixtures.ts";
 
 describe("dayKind", () => {
   it("has 26 planned weekdays: 30 weekdays less the four holidays", () => {

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseCsv, parsePlanCsv } from "./csv";
+import { parseCsv, parsePlanCsv } from "./csv.ts";
 
 describe("parseCsv", () => {
   it("handles quoted fields with commas and escaped quotes", () => {

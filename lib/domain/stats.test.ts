@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { planDays } from "./dates";
-import { dayKind } from "./calendar";
-import { full, PLAN } from "./fixtures";
-import { stats, streak } from "./stats";
-import type { Attempt, PlanItem } from "./types";
+import { planDays } from "./dates.ts";
+import { dayKind } from "./calendar.ts";
+import { full, PLAN } from "./fixtures.ts";
+import { stats, streak } from "./stats.ts";
+import type { Attempt, PlanItem } from "./types.ts";
 
 const WEEK1 = ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"];
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dayOfWeek, isValidDay, isWeekend, planDays, todayET, weekOf } from "./dates";
-import { PLAN } from "./fixtures";
+import { addDays, dayOfWeek, isValidDay, isWeekend, planDays, todayET, weekOf } from "./dates.ts";
+import { PLAN } from "./fixtures.ts";
 
 describe("todayET", () => {
   it("keeps 11:30pm Eastern on the same day (EST, UTC-5)", () => {

@@ -1,5 +1,5 @@
-import { addDays } from "./dates";
-import type { Attempt, Day, Outcome, PlanItem } from "./types";
+import { addDays } from "./dates.ts";
+import type { Attempt, Day, Outcome, PlanItem } from "./types.ts";
 
 export const REDO_AFTER_DAYS = 2;
 

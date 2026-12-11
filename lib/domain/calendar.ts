@@ -1,5 +1,5 @@
-import { isWeekend, planDays } from "./dates";
-import type { Day, Logs, Plan } from "./types";
+import { isWeekend, planDays } from "./dates.ts";
+import type { Day, Logs, Plan } from "./types.ts";
 
 export type DayKind = "planned" | "weekend" | "holiday";
 export type DayStatus = "full" | "min" | "holiday" | "weekend" | "missed" | "open";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { problemAction, problemStatuses, redoDue, redoList } from "./problems";
-import type { Attempt, PlanItem } from "./types";
+import { problemAction, problemStatuses, redoDue, redoList } from "./problems.ts";
+import type { Attempt, PlanItem } from "./types.ts";
 
 const item = (id: string, position = 0): PlanItem => ({
   id,

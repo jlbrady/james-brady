@@ -1,4 +1,4 @@
-import type { PlanItem } from "./types";
+import type { PlanItem } from "./types.ts";
 
 /** Minimal RFC 4180 parser: quoted fields, doubled quotes, LF or CRLF rows. */
 export function parseCsv(text: string): string[][] {

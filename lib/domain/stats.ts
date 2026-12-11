@@ -1,7 +1,7 @@
-import { dayKind } from "./calendar";
-import { planDays } from "./dates";
-import { latestAttempts } from "./problems";
-import type { Attempt, Day, Logs, Plan, PlanItem } from "./types";
+import { dayKind } from "./calendar.ts";
+import { planDays } from "./dates.ts";
+import { latestAttempts } from "./problems.ts";
+import type { Attempt, Day, Logs, Plan, PlanItem } from "./types.ts";
 
 /**
  * Count back from today over planned weekdays. Weekends, holidays and an unlogged
