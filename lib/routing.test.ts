@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { TRACKER_SEGMENTS, authGuards, publicPath, routeForHost } from "./routing.ts";
+import { TRACKER_SEGMENTS, authGuards, corsOrigin, publicPath, readingApiBase, routeForHost } from "./routing.ts";
 
 const APEX = "jamesbrady.dev";
 const PREP = "prep.jamesbrady.dev";
@@ -163,6 +163,12 @@ describe("authGuards", () => {
   it("lets crawlers read robots.txt", () => {
     expect(authGuards("/robots.txt")).toBe(false);
   });
+
+  it("leaves the reading API to check the owner itself, so it can answer 401 instead of redirecting", () => {
+    for (const p of ["/api/reading", "/api/reading/click/3", "/api/reading/dismiss/3"]) expect(authGuards(p)).toBe(false);
+    expect(authGuards("/api/readings")).toBe(true);
+    expect(authGuards("/api/readingx/1")).toBe(true);
+  });
 });
 
 describe("publicPath", () => {
@@ -185,5 +191,49 @@ describe("TRACKER_SEGMENTS", () => {
     const segments = dirs(app).flatMap((d) => (d.startsWith("(") ? dirs(join(app, d)) : [d]));
     const tracker = segments.filter((s) => s !== "site" && !s.startsWith("_") && !s.includes("."));
     expect([...tracker].sort()).toEqual([...TRACKER_SEGMENTS].sort());
+  });
+});
+
+describe("corsOrigin", () => {
+  it("allows the apex, prep and local dev on any port", () => {
+    for (const o of [
+      "https://jamesbrady.dev",
+      "https://prep.jamesbrady.dev",
+      "http://site.localhost:3000",
+      "http://site.localhost",
+      "http://localhost:3001",
+      "http://localhost",
+    ]) {
+      expect(corsOrigin(o)).toBe(o);
+    }
+  });
+
+  it("refuses everything else", () => {
+    for (const o of [
+      null,
+      "",
+      "null",
+      "http://jamesbrady.dev",
+      "https://www.jamesbrady.dev",
+      "https://jamesbrady.dev.evil.com",
+      "https://evil.com",
+      "https://localhost:3000",
+      "http://localhost.evil.com",
+      "http://site.localhost:abc",
+      "http://evil.site.localhost:3000",
+      "https://jamesbrady.dev/path",
+    ]) {
+      expect(corsOrigin(o)).toBeNull();
+    }
+  });
+});
+
+describe("readingApiBase", () => {
+  it("calls prep from the apex, where /api/* would redirect", () => {
+    expect(readingApiBase("jamesbrady.dev")).toBe("https://prep.jamesbrady.dev");
+  });
+
+  it("stays on the same origin everywhere else", () => {
+    for (const h of ["prep.jamesbrady.dev", "site.localhost", "localhost", "james-brady-git-x.vercel.app"]) expect(readingApiBase(h)).toBe("");
   });
 });

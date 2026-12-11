@@ -27,6 +27,7 @@ export const companyTier = pgEnum("company_tier", ["A", "B", "C"]);
 export const leetcodeRisk = pgEnum("leetcode_risk", ["low", "medium", "high"]);
 export const appStage = pgEnum("app_stage", ["target", "applied", "recruiter_call", "technical", "onsite", "offer", "closed"]);
 export const emailKind = pgEnum("email_kind", ["evening", "morning_after", "checkin", "partner"]);
+export const readingEventKind = pgEnum("reading_event_kind", ["shown", "click", "dismiss"]);
 
 export const planItems = pgTable(
   "plan_items",
@@ -247,4 +248,39 @@ export const phase2Tasks = pgTable(
     doneOn: text("done_on"),
   },
   (t) => [check("phase2_tasks_done_on", isDay(t.doneOn))],
+);
+
+/** "Picked for you" on the homepage: articles from the feeds in lib/site/reading.ts, kept 14 days. */
+export const readingArticles = pgTable(
+  "reading_articles",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    url: text("url").notNull().unique(),
+    source: text("source").notNull(),
+    title: text("title").notNull(),
+    summary: text("summary").notNull().default(""),
+    publishedAt: timestamp("published_at", { withTimezone: true }).notNull(),
+    /** Hacker News only. */
+    points: integer("points"),
+    commentsUrl: text("comments_url"),
+    /** Set on every refresh that sees the article; the newest one decides when to refetch. */
+    fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("reading_articles_published_idx").on(t.publishedAt)],
+);
+
+/**
+ * What I did with each article, each kind at most once. No foreign key on purpose: source and
+ * tokens are copied here, so what was learned survives the article being pruned.
+ */
+export const readingEvents = pgTable(
+  "reading_events",
+  {
+    articleId: integer("article_id").notNull(),
+    kind: readingEventKind("kind").notNull(),
+    source: text("source").notNull(),
+    tokens: jsonb("tokens").$type<string[]>().notNull().default([]),
+    at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.articleId, t.kind] })],
 );

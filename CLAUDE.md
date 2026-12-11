@@ -6,7 +6,7 @@ Personal site for tracking interview prep and a job search. One owner.
 - Stack: Next.js App Router, TypeScript strict, Tailwind, Drizzle + Postgres, Auth.js (GitHub, one allowlisted account), Vercel.
 - Every date uses America/New_York. Store days as YYYY-MM-DD strings. Never use server-local time.
 - Domain logic (day status, streak, stats, redo due dates, gates) lives in lib/domain as pure functions with Vitest tests. Write the tests first.
-- Everything on prep is private except /u/[slug]; jamesbrady.dev is the public site and never touches auth or the DB.
+- Everything on prep is private except /u/[slug]; jamesbrady.dev is the public site and its pages never touch auth or the DB, so they stay static. The one exception: the homepage's "Picked for you" carousel is a client component that calls the owner-only /api/reading routes on prep (credentialed CORS); visitors get a 401 and placeholder cards.
 - proxy.ts routes by host via lib/routing.ts: public pages live under app/site/ and are served at jamesbrady.dev without the /site prefix (site.localhost:3000 in dev).
 - Phone-first. Logging today must take two taps.
 - UI and email copy is calm and encouraging. Never shame a missed day.

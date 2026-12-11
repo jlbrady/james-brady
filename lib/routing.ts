@@ -123,8 +123,31 @@ export function routeForHost(host: string, pathname: string, { search = "", view
  * Whether Auth.js guards a tracker path. Mirrors the matcher proxy.ts used before host
  * routing: auth routes, the cron tick (checks CRON_SECRET), one-tap links /m/* (the signed
  * token is the authorisation), the public page /u/* and static files were never guarded.
- * robots.txt is added so crawlers can read the disallow.
+ * robots.txt is added so crawlers can read the disallow. /api/reading checks the owner in
+ * each route instead, so the homepage carousel gets a JSON 401 rather than a sign-in redirect.
  */
 export function authGuards(pathname: string): boolean {
-  return /^\/(?!api\/auth|api\/cron\/|m\/|u\/|_next\/static|_next\/image|favicon\.ico|robots\.txt)/.test(pathname);
+  return /^\/(?!api\/auth|api\/cron\/|api\/reading(?:\/|$)|m\/|u\/|_next\/static|_next\/image|favicon\.ico|robots\.txt)/.test(
+    pathname,
+  );
+}
+
+/**
+ * The Origin allowed to call the reading API with credentials, echoed back in
+ * Access-Control-Allow-Origin, or null. The apex and prep over https, and local dev
+ * (localhost, site.localhost) over http on any port.
+ */
+export function corsOrigin(origin: string | null): string | null {
+  if (!origin) return null;
+  if (origin === `https://${APEX}` || origin === `https://${PREP}`) return origin;
+  return /^http:\/\/(?:site\.)?localhost(?::\d{1,5})?$/.test(origin) ? origin : null;
+}
+
+/**
+ * Where the homepage carousel finds the reading API. On the apex, /api/* redirects to prep
+ * and the session cookie lives on prep, so it calls prep directly (same site, so the Lax
+ * cookie is sent). Everywhere else the API is on the same origin.
+ */
+export function readingApiBase(hostname: string): string {
+  return hostname.toLowerCase() === APEX ? `https://${PREP}` : "";
 }
