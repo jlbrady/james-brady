@@ -70,7 +70,7 @@ export function LineChart({ title, series, xLabels, yMin, yMax, yTicks, suffix =
 
   return (
     <figure className="card">
-      <figcaption className="mb-2 font-bold">{title}</figcaption>
+      <figcaption className="mb-2 font-semibold">{title}</figcaption>
       {series.length >= 2 && (
         <ul className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-mut" aria-label="Legend">
           {series.map((s) => (
@@ -95,7 +95,7 @@ export function LineChart({ title, series, xLabels, yMin, yMax, yTicks, suffix =
               role="img"
               aria-label={title}
               tabIndex={0}
-              className="block overflow-visible outline-none focus-visible:outline-3 focus-visible:outline-full"
+              className="block overflow-visible outline-none focus-visible:outline-2 focus-visible:outline-accent"
               onKeyDown={(e) => {
                 if (e.key === "ArrowRight") setActive((a) => Math.min((a ?? -1) + 1, n - 1));
                 else if (e.key === "ArrowLeft") setActive((a) => Math.max((a ?? n) - 1, 0));
@@ -151,10 +151,10 @@ export function LineChart({ title, series, xLabels, yMin, yMax, yTicks, suffix =
             {active !== null && (
               <div
                 role="status"
-                className="pointer-events-none absolute top-0 w-[150px] rounded-lg border border-line bg-bg px-2.5 py-2 text-sm shadow-lg"
+                className="pointer-events-none absolute top-0 w-[150px] border border-line bg-bg px-2.5 py-2 text-sm shadow-lg"
                 style={{ left: tipLeft }}
               >
-                <p className="mb-1 font-bold">{xLabels[active]}</p>
+                <p className="mb-1 font-semibold">{xLabels[active]}</p>
                 {series.map((s) => (
                   <p key={s.name} className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5 text-mut">

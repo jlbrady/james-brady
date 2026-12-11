@@ -46,21 +46,21 @@ export function MockForm({ today }: { today: string }) {
         </Field>
       </div>
       <fieldset>
-        <legend className="font-bold">Rubric, 1 to 4</legend>
+        <legend className="font-semibold">Rubric, 1 to 4</legend>
         {RUBRIC[kind].map((row, i) => (
           <div key={`${kind}-${i}`} className="mt-2 flex flex-wrap items-center gap-2" role="radiogroup" aria-label={row}>
             <span className="w-40 text-sm max-[520px]:w-full">{row}</span>
             {[1, 2, 3, 4].map((n) => (
               <label key={n} className="cursor-pointer">
                 <input type="radio" name={`s${i}`} value={n} required className="peer sr-only" />
-                <span className="btn-sm inline-flex min-w-10 justify-center peer-checked:border-full peer-checked:bg-full peer-checked:text-[#2b2600] peer-focus-visible:outline-3 peer-focus-visible:outline-full">
+                <span className="btn-sm inline-flex min-w-10 justify-center peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
                   {n}
                 </span>
               </label>
             ))}
           </div>
         ))}
-        {err("scores") && <p className="mt-1 text-sm text-[#ffd27a]">{err("scores")}</p>}
+        {err("scores") && <p className="mt-1 text-sm text-warn">{err("scores")}</p>}
       </fieldset>
       <Field label="Notes">
         <textarea name="notes" rows={3} className={inputClass} placeholder="What to work on next time" />

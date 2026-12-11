@@ -34,7 +34,7 @@ export default async function MocksPage() {
                   <b>{KIND[m.kind]}</b> <span className="text-mut">· {SOURCE[m.source]} · {longDate(m.date)}</span>
                   {m.durationMin && <span className="text-mut"> · {m.durationMin} min</span>}
                 </p>
-                <p className="font-display text-2xl text-full">{m.overall.toFixed(1)}</p>
+                <p className="font-display text-2xl text-ink">{m.overall.toFixed(1)}</p>
               </div>
               <ul className="mt-2 grid grid-cols-2 gap-x-6 text-sm text-mut max-[520px]:grid-cols-1">
                 {RUBRIC[m.kind].map((row, i) => (

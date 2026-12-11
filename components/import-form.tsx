@@ -10,7 +10,7 @@ export function ImportForm() {
 
   return (
     <form action={action} className="grid gap-3">
-      <label htmlFor="json" className="font-bold">
+      <label htmlFor="json" className="font-semibold">
         Tracker JSON or saved HTML
       </label>
       <textarea
@@ -20,19 +20,19 @@ export function ImportForm() {
         required
         spellCheck={false}
         placeholder='{"days":{...},"probs":{...},"sd":{...},"notes":{...}}'
-        className="w-full rounded-[10px] border-[1.5px] border-line bg-bg p-2.5 font-mono text-sm text-ink"
+        className="w-full border border-faint bg-bg p-2.5 font-mono text-sm text-ink"
       />
       <div>
-        <button type="submit" className="btn on-full" disabled={pending}>
+        <button type="submit" className="btn primary" disabled={pending}>
           {pending ? "Importing…" : "Import"}
         </button>
       </div>
 
       <div aria-live="polite">
-        {state.kind === "error" && <p className="rounded-xl bg-[#1a2766] px-3.5 py-3">{state.message}</p>}
+        {state.kind === "error" && <p className="bg-panel px-3.5 py-3">{state.message}</p>}
         {state.kind === "done" && (
-          <div className="rounded-xl bg-[#3a3a12] px-3.5 py-3 text-[#fff6b0]">
-            <p className="font-bold">Imported.</p>
+          <div className="bg-tint-soft px-3.5 py-3 text-accent-ink">
+            <p className="font-semibold">Imported.</p>
             <ul className="mt-1 list-disc pl-5">
               <li>{plural(state.days, "day")} logged</li>
               <li>{plural(state.attempts, "problem")} updated</li>

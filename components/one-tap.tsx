@@ -34,7 +34,7 @@ export function OneTap({ token }: { token: string }) {
       <p className="mb-4 text-lg" aria-live="polite">
         {result ? COPY[result.status] : "Logging…"}
       </p>
-      <Link href="/" className="btn on-min inline-flex items-center no-underline">
+      <Link href="/" className="btn primary no-underline">
         Open the tracker
       </Link>
     </div>

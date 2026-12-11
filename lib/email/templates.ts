@@ -17,12 +17,12 @@ function compose(subject: string, blocks: Block[]): Email {
     .map((b) => {
       if (typeof b === "string") return `<p style="margin:0 0 14px">${esc(b)}</p>`;
       if ("button" in b) {
-        return `<p style="margin:0 0 18px"><a href="${esc(b.button)}" style="display:inline-block;background:#4fc1c6;color:#052a30;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px">${esc(b.label)}</a></p>`;
+        return `<p style="margin:0 0 18px"><a href="${esc(b.button)}" style="display:inline-block;background:#111111;color:#ffffff;font-weight:600;text-decoration:none;padding:14px 20px">${esc(b.label)}</a></p>`;
       }
-      return `<p style="margin:0 0 14px"><a href="${esc(b.link)}" style="color:#4fc1c6">${esc(b.label)}</a></p>`;
+      return `<p style="margin:0 0 14px"><a href="${esc(b.link)}" style="color:#1f44d6">${esc(b.label)}</a></p>`;
     })
     .join("");
-  const html = `<!doctype html><html><body style="margin:0;background:#0b1433;color:#eef1ff;font:16px/1.5 system-ui,sans-serif"><div style="max-width:520px;margin:0 auto;padding:24px 20px">${body}</div></body></html>`;
+  const html = `<!doctype html><html><body style="margin:0;background:#ffffff;color:#111111;font:16px/1.55 system-ui,sans-serif"><div style="max-width:520px;margin:0 auto;padding:28px 20px"><p style="margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid #111111;font-weight:700">Prep / Phase 1</p>${body}</div></body></html>`;
   return { subject, text, html };
 }
 

@@ -44,7 +44,7 @@ export default async function CompaniesPage() {
               <h2 id={`tier-${tier}`} className="mb-3 flex flex-wrap items-baseline gap-x-3 font-display text-[26px] tracking-tight">
                 Tier {tier}
                 <span className="font-sans text-base font-normal text-mut">{TIER[tier]}</span>
-                <span className={`rounded-md px-2 py-0.5 font-sans text-sm font-bold ${gate.open ? "bg-min text-[#052a30]" : "bg-[#1a2766] text-mut"}`}>
+                <span className={`px-2 py-0.5 font-sans text-sm font-semibold ${gate.open ? "bg-accent text-white" : "bg-panel text-mut"}`}>
                   {gate.open ? `Gate ${tier} open` : `Gate ${tier}: ${gate.criteria.filter((c) => c.met).length} of ${gate.criteria.length}`}
                 </span>
               </h2>
@@ -53,7 +53,7 @@ export default async function CompaniesPage() {
                   <li key={c.id}>
                     <details className="card">
                       <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2">
-                        <span className="font-bold">{c.name}</span>
+                        <span className="font-semibold">{c.name}</span>
                         <span className="text-sm text-mut">
                           LeetCode risk: {RISK[c.leetcodeRisk]}
                           {c.applications > 0 && ` · ${c.applications} in pipeline`}

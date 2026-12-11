@@ -28,7 +28,7 @@ export default async function StoriesPage() {
         </PageTitle>
         <p className="card mb-6 flex flex-wrap gap-x-6 gap-y-1">
           <span>
-            <b className="font-display text-3xl text-full">{ready}</b> <span className="text-mut">of {target} ready</span>
+            <b className="font-display text-3xl text-ink">{ready}</b> <span className="text-mut">of {target} ready</span>
           </span>
           <span className="self-center text-mut">Time-away story: {timeAway ? "ready" : "not yet"}</span>
         </p>
@@ -45,7 +45,7 @@ export default async function StoriesPage() {
             <li key={st.id}>
               <details className="card">
                 <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-bold">{st.title}</span>
+                  <span className="font-semibold">{st.title}</span>
                   <span className="text-sm text-mut">
                     {[st.ready ? "Ready" : "Draft", st.timeAway && "Time away", st.tags].filter(Boolean).join(" · ")}
                   </span>

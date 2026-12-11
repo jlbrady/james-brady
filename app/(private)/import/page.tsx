@@ -32,7 +32,7 @@ export default async function ImportPage() {
             <li>
               <b className="text-ink">Browser storage:</b> if it says &ldquo;Saved in this browser only&rdquo;, open the
               browser console on that page and run{" "}
-              <code className="rounded bg-bg px-1.5 py-0.5 break-all text-ink">copy(localStorage.getItem(&apos;phase1-tracker&apos;))</code>
+              <code className="bg-bg px-1.5 py-0.5 break-all text-ink">copy(localStorage.getItem(&apos;phase1-tracker&apos;))</code>
               , then paste here.
             </li>
           </ol>

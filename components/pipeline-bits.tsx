@@ -23,7 +23,7 @@ export function StageSelect({ id, stage, label }: { id: number; stage: Stage; la
             await moveApplication(id, to);
           });
         }}
-        className="w-full rounded-lg border-[1.5px] border-line bg-bg px-2 py-1.5 text-ink"
+        className="w-full border border-faint bg-bg px-2 py-1.5 text-ink"
       >
         {STAGES.map((s) => (
           <option key={s.id} value={s.id}>
@@ -55,7 +55,7 @@ export function Phase2Checklist({ tasks }: { tasks: { id: string; title: string;
                   await setPhase2Task(t.id, done);
                 });
               }}
-              className="mt-0.5 size-5 flex-none accent-[#4fc1c6]"
+              className="mt-0.5 size-5 flex-none accent-accent"
             />
             <span>
               <span className={t.doneOn ? "text-mut line-through" : ""}>{t.title}</span>

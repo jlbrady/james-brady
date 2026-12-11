@@ -67,7 +67,7 @@ export function ApplicationForm({ initial }: { initial: ApplicationInitial }) {
           return (
             <div key={q.key} className="border-t border-line pt-2">
               <label className="flex min-h-11 cursor-pointer items-start gap-3">
-                <input name={`q_${q.key}`} type="checkbox" defaultChecked={a?.done ?? false} className="mt-0.5 size-5 flex-none accent-[#4fc1c6]" />
+                <input name={`q_${q.key}`} type="checkbox" defaultChecked={a?.done ?? false} className="mt-0.5 size-5 flex-none accent-accent" />
                 <span>{q.text}</span>
               </label>
               <label className="block pl-8">

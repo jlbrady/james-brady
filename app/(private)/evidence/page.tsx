@@ -9,8 +9,8 @@ import { longDate, todayET } from "@/lib/domain/dates";
 
 export const metadata: Metadata = { title: "Evidence · Prep tracker" };
 
-/** Categorical slots 1-3 of the validated palette (dark mode, checked against the panel colour). */
-const SERIES = { blue: "#338ced", orange: "#e76624", aqua: "#00a888" };
+/** Cobalt, orange and aqua: validated for colour blindness and contrast on white. */
+const SERIES = { blue: "#1f44d6", orange: "#e76624", aqua: "#00a888" };
 const WEEKS = ["W1", "W2", "W3", "W4", "W5", "W6"];
 
 export default async function EvidencePage() {
@@ -93,12 +93,12 @@ export default async function EvidencePage() {
               return (
                 <article key={g.id} className="card">
                   <p className="flex items-baseline justify-between gap-2">
-                    <span className="font-display text-2xl text-full">Gate {g.id}</span>
-                    <span className={`rounded-md px-2 py-0.5 text-sm font-bold ${g.open ? "bg-min text-[#052a30]" : "bg-[#1a2766] text-mut"}`}>
+                    <span className="font-display text-2xl text-ink">Gate {g.id}</span>
+                    <span className={`px-2 py-0.5 text-sm font-semibold ${g.open ? "bg-accent text-white" : "bg-panel text-mut"}`}>
                       {g.open ? "Open" : `${met} of ${g.criteria.length}`}
                     </span>
                   </p>
-                  <h3 className="mt-1 font-bold">{g.title}</h3>
+                  <h3 className="mt-1 font-semibold">{g.title}</h3>
                   <p className="text-sm text-mut">
                     {g.opensTo}. Earliest: {g.earliest}.
                   </p>
@@ -107,7 +107,7 @@ export default async function EvidencePage() {
                       <li key={c.label} className="flex items-start gap-2 border-t border-line py-1.5 text-sm">
                         <span
                           aria-hidden="true"
-                          className={`mt-0.5 size-4 flex-none rounded border-2 ${c.met ? "border-min bg-min" : "border-mut"}`}
+                          className={`mt-0.5 size-4 flex-none border-2 ${c.met ? "border-ink bg-ink" : "border-faint"}`}
                         />
                         <span className="flex-1">{c.label}</span>
                         <span className="whitespace-nowrap text-mut">
@@ -133,7 +133,7 @@ export default async function EvidencePage() {
 function Tile({ value, label }: { value: string; label: ReactNode }) {
   return (
     <div className="card">
-      <p className="font-display text-4xl leading-none text-full">{value}</p>
+      <p className="font-display text-4xl leading-none text-ink">{value}</p>
       <p className="mt-2 text-sm text-mut">{label}</p>
     </div>
   );

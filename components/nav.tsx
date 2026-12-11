@@ -24,23 +24,30 @@ export function Nav() {
     if (ul && current) ul.scrollLeft = current.offsetLeft - (ul.clientWidth - current.offsetWidth) / 2;
   }, [path]);
   return (
-    <nav aria-label="Main" className="border-b border-line bg-[#0e1a4a]">
-      <ul ref={list} className="relative mx-auto flex max-w-[1240px] gap-1 overflow-x-auto px-[max(5vw,16px)] py-2 text-[15px] [scrollbar-width:none]">
-        {NAV.map((n) => {
-          const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
-          return (
-            <li key={n.href} className="flex-none">
-              <Link
-                href={n.href}
-                aria-current={active ? "page" : undefined}
-                className={`block rounded-lg px-3 py-2 whitespace-nowrap no-underline ${active ? "bg-panel font-bold text-full" : "text-mut"}`}
-              >
-                {n.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+    <header className="px-[max(5vw,16px)]">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 border-b border-ink max-[700px]:gap-y-0">
+        <Link href="/" className="py-4 font-display text-lg font-semibold tracking-tight text-ink no-underline max-[700px]:pb-1">
+          Prep / Phase 1
+        </Link>
+        <nav aria-label="Main" className="min-w-0 max-[700px]:w-full">
+          <ul ref={list} className="relative flex gap-6 overflow-x-auto [scrollbar-width:none]">
+            {NAV.map((n) => {
+              const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
+              return (
+                <li key={n.href} className="flex-none">
+                  <Link
+                    href={n.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`block border-b-2 py-3.5 text-[15px] font-medium whitespace-nowrap no-underline ${active ? "border-ink text-ink" : "border-transparent text-mut hover:text-ink"}`}
+                  >
+                    {n.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }

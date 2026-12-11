@@ -27,7 +27,7 @@ export function SettingsForm({ initial, appUrl, emailReady }: { initial: Values;
   return (
     <form action={action} className="mt-6 grid gap-5">
       {!emailReady && (
-        <p className="rounded-xl bg-[#1a2766] px-3.5 py-3">
+        <p className="bg-panel px-3.5 py-3">
           Email is not set up on this deployment yet (RESEND_API_KEY and EMAIL_FROM), so reminders are saved but not sent.
         </p>
       )}
@@ -95,7 +95,7 @@ export function SettingsForm({ initial, appUrl, emailReady }: { initial: Values;
       </Section>
 
       <div className="flex items-center gap-3">
-        <button type="submit" className="btn on-full" disabled={pending}>
+        <button type="submit" className="btn primary" disabled={pending}>
           {pending ? "Saving…" : "Save settings"}
         </button>
         <span aria-live="polite" className="text-mut">

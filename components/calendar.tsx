@@ -27,11 +27,11 @@ export function Calendar({ plan, logs, today, selected, onSelect }: Props) {
       <div
         role="group"
         aria-label="Six week calendar"
-        className="grid grid-cols-[3.6em_repeat(7,minmax(0,1fr))] gap-1.5 max-[520px]:grid-cols-[2.4em_repeat(7,minmax(0,1fr))] max-[520px]:gap-1"
+        className="grid grid-cols-[4.2em_repeat(7,minmax(0,1fr))] gap-[3px] max-[520px]:grid-cols-[2.4em_repeat(7,minmax(0,1fr))]"
       >
         <div />
         {WEEKDAYS.map((d) => (
-          <div key={d} className="text-center text-[13px] text-mut">
+          <div key={d} className="pb-1 text-center text-xs font-semibold text-mut">
             {d}
           </div>
         ))}
@@ -45,8 +45,12 @@ export function Calendar({ plan, logs, today, selected, onSelect }: Props) {
           return (
             <Fragment key={day}>
               {dow === 0 && (
-                <div className="flex flex-col justify-center text-[13px] leading-tight text-mut">
-                  <b className="font-bold text-ink">W{week + 1}</b>
+                <div className="flex flex-col justify-center text-xs leading-tight text-mut">
+                  <b className="font-display text-[13px] font-semibold text-ink">
+                    <span className="max-[520px]:hidden">Week </span>
+                    <span className="min-[521px]:hidden">W</span>
+                    {week + 1}
+                  </b>
                   <span className="max-[520px]:hidden">{shortDate(day)}</span>
                 </div>
               )}
@@ -62,7 +66,7 @@ export function Calendar({ plan, logs, today, selected, onSelect }: Props) {
                   <small>{LABEL[status]}</small>
                 </button>
               ) : (
-                <div className={`${cls} cursor-default hover:transform-none`} aria-label={label} role="img">
+                <div className={`${cls} cursor-default`} aria-label={label} role="img">
                   <span>{Number(day.slice(8))}</span>
                   <small>{LABEL[status]}</small>
                 </div>
@@ -71,11 +75,11 @@ export function Calendar({ plan, logs, today, selected, onSelect }: Props) {
           );
         })}
       </div>
-      <div className="mt-3.5 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-mut">
-        <Swatch className="bg-full">Full session</Swatch>
-        <Swatch className="bg-min">Minimum, 25 min</Swatch>
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-mut">
+        <Swatch className="bg-accent">Full session</Swatch>
+        <Swatch className="bg-tint">Minimum, 25 min</Swatch>
         <Swatch className="swatch-holiday">Planned day off</Swatch>
-        <Swatch className="border-2 border-red">Missed weekday</Swatch>
+        <Swatch className="outline-1 -outline-offset-1 outline-faint outline-dashed">Missed weekday</Swatch>
       </div>
     </div>
   );
@@ -84,7 +88,7 @@ export function Calendar({ plan, logs, today, selected, onSelect }: Props) {
 function Swatch({ className, children }: { className: string; children: string }) {
   return (
     <span>
-      <i className={`mr-1.5 inline-block size-3.5 rounded align-[-2px] ${className}`} />
+      <i className={`mr-1.5 inline-block size-3 align-[-1px] ${className}`} />
       {children}
     </span>
   );

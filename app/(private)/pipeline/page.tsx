@@ -32,7 +32,7 @@ export default async function PipelinePage() {
         <section className="card" aria-label="This week">
           {gateA.open ? (
             <p className="flex flex-wrap items-baseline gap-x-3">
-              <span className="font-display text-4xl leading-none text-full">
+              <span className="font-display text-4xl leading-none text-ink">
                 {week.count} of {target}
               </span>
               <span className="text-mut">
@@ -66,9 +66,9 @@ export default async function PipelinePage() {
             return (
               <div
                 key={stage.id}
-                className={`w-[250px] flex-none rounded-[14px] border border-line bg-[#0e1a4a] p-2.5 max-[700px]:w-auto ${cards.length ? "" : "max-[700px]:hidden"}`}
+                className={`w-[250px] flex-none border-t-[3px] border-ink pt-1 max-[700px]:w-auto ${cards.length ? "" : "max-[700px]:hidden"}`}
               >
-                <h2 className="mb-2 flex justify-between px-1 font-bold">
+                <h2 className="mb-2 flex justify-between py-1.5 font-semibold">
                   {stage.label} <span className="text-mut">{cards.length}</span>
                 </h2>
                 <ul className="grid gap-2">
@@ -76,9 +76,9 @@ export default async function PipelinePage() {
                     const next = nextStepState(app.nextStepOn, today);
                     const asked = recruiterProgress(app.recruiterAnswers);
                     return (
-                      <li key={app.id} className="rounded-[10px] border border-line bg-panel p-2.5">
+                      <li key={app.id} className="border border-line bg-bg p-3">
                         <p className="flex items-baseline justify-between gap-2">
-                          <Link href={`/pipeline/${app.id}`} className="font-bold text-ink">
+                          <Link href={`/pipeline/${app.id}`} className="font-semibold text-ink">
                             {company.name}
                           </Link>
                           <span className="text-xs text-mut">Tier {company.tier}</span>
@@ -89,7 +89,7 @@ export default async function PipelinePage() {
                           <p className="mt-1 text-sm">
                             Next: {app.nextStep}
                             {app.nextStepOn && (
-                              <span className={next === "today" ? "font-bold text-full" : "text-mut"}>
+                              <span className={next === "today" ? "font-semibold text-accent" : "text-mut"}>
                                 {" "}
                                 · {next === "today" ? "today" : next === "past" ? `was ${shortDate(app.nextStepOn)}` : longDate(app.nextStepOn)}
                               </span>

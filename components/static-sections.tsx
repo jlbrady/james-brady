@@ -19,13 +19,14 @@ const RULES: [string, string][] = [
 
 export function Rules() {
   return (
-    <section className={`${band} border-y border-line bg-[#0e1a4a]`}>
+    <section className={`${band} bg-panel`}>
       <div className={wrap}>
-        <h2 className="mb-3.5 font-display text-[28px] leading-none tracking-tight">How this stays on track</h2>
-        <ol className="grid list-decimal grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-8 gap-y-2.5 pl-[1.3em]">
+        <h2 className="mb-5 font-display text-[22px] font-semibold tracking-tight">How this stays on track</h2>
+        <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-10 gap-y-5">
           {RULES.map(([lead, rest]) => (
-            <li key={lead} className="pl-1">
-              <b>{lead}</b> {rest}
+            <li key={lead} className="border-t border-ink pt-3">
+              <b className="block font-display text-lg font-semibold">{lead}</b>
+              <span className="text-mut">{rest}</span>
             </li>
           ))}
         </ol>
@@ -37,7 +38,7 @@ export function Rules() {
 export function Footer() {
   return (
     <footer className={`${band} text-[15px] text-mut`}>
-      <div className={wrap}>
+      <div className={`${wrap} border-t border-line pt-6`}>
         <p>
           Problem order follows the{" "}
           <a href="https://neetcode.io/roadmap" target="_blank" rel="noopener">
@@ -61,7 +62,7 @@ export function Footer() {
               await signOut({ redirectTo: "/" });
             }}
           >
-            <button className="cursor-pointer text-mut underline">Sign out</button>
+            <button className="cursor-pointer text-mut underline underline-offset-[3px]">Sign out</button>
           </form>
         </div>
       </div>

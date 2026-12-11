@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const display = Red_Hat_Display({
+const display = Space_Grotesk({
   variable: "--font-display-face",
-  weight: "800",
+  weight: ["500", "600", "700"],
   subsets: ["latin"],
 });
 
-const text = Red_Hat_Text({
+const text = Inter({
   variable: "--font-text",
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1433",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
