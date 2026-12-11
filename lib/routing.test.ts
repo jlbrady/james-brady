@@ -46,8 +46,16 @@ describe("routeForHost: jamesbrady.dev", () => {
     expect(routeForHost(APEX, "/api/cron/tick/3")).toEqual({ kind: "pass" });
   });
 
-  it("passes static assets, dev endpoints and robots.txt through untouched", () => {
-    for (const p of ["/_next/static/chunks/a.js", "/_next/image", "/favicon.ico", "/robots.txt", "/__nextjs_original-stack-frames"]) {
+  it("passes static assets, dev endpoints, Vercel's own paths and robots.txt through untouched", () => {
+    for (const p of [
+      "/_next/static/chunks/a.js",
+      "/_next/image",
+      "/favicon.ico",
+      "/robots.txt",
+      "/__nextjs_original-stack-frames",
+      "/_vercel/insights/script.js",
+      "/_vercel/insights/view",
+    ]) {
       expect(routeForHost(APEX, p)).toEqual({ kind: "pass" });
     }
   });
