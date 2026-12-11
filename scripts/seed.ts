@@ -1,14 +1,17 @@
 /**
  * Seed the plan from seed/plan.csv and the Phase 1 settings. Safe to run again:
  * it upserts plan items and settings and never touches logs or attempts.
+ * Companies and Phase 2 tasks are only added when missing, so edits made on the
+ * site are kept.
  * Reads DATABASE_URL from the environment.
  */
 import { readFileSync } from "node:fs";
 import { sql } from "drizzle-orm";
 import { createDb } from "../lib/db/client.ts";
-import { planItems, settings } from "../lib/db/schema.ts";
+import { companies, phase2Tasks, planItems, settings } from "../lib/db/schema.ts";
 import { parsePlanCsv } from "../lib/domain/csv.ts";
 import { PHASE1 } from "../lib/domain/phase1.ts";
+import { COMPANY_SEED, PHASE2_TASKS } from "../lib/domain/pipeline.ts";
 
 const items = parsePlanCsv(readFileSync(new URL("../seed/plan.csv", import.meta.url), "utf8"));
 const { db, client } = createDb();
@@ -32,12 +35,20 @@ try {
   const row = { id: 1, startDate: PHASE1.start, endDate: PHASE1.end, holidays: { ...PHASE1.holidays } };
   await db.insert(settings).values(row).onConflictDoUpdate({ target: settings.id, set: row });
 
-  const [counts] = await db.execute<{ problems: number; design: number; settings: number }>(sql`
+  await db.insert(companies).values(COMPANY_SEED).onConflictDoNothing({ target: companies.name });
+  await db.insert(phase2Tasks).values(PHASE2_TASKS).onConflictDoNothing({ target: phase2Tasks.id });
+
+  const [counts] = await db.execute<{ problems: number; design: number; settings: number; companies: number; tasks: number }>(sql`
     select
       (select count(*)::int from plan_items where kind = 'problem') as problems,
       (select count(*)::int from plan_items where kind = 'design') as design,
-      (select count(*)::int from settings) as settings`);
-  console.log(`Seeded: ${counts.problems} problems, ${counts.design} design topics, ${counts.settings} settings row.`);
+      (select count(*)::int from settings) as settings,
+      (select count(*)::int from companies) as companies,
+      (select count(*)::int from phase2_tasks) as tasks`);
+  console.log(
+    `Seeded: ${counts.problems} problems, ${counts.design} design topics, ${counts.settings} settings row, ` +
+      `${counts.companies} companies, ${counts.tasks} Phase 2 tasks.`,
+  );
 } finally {
   await client.end();
 }

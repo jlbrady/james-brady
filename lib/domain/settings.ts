@@ -72,6 +72,8 @@ export type GateSettings = {
   gateThresholds: { aDays: number; aStories: number; bProblems: number; bDesignRounds: number; bDesignAverage: number };
   resumeUpdated: boolean;
   phase2Started: boolean;
+  /** Applications a week, shown on /pipeline once Gate A opens. */
+  weeklyAppTarget: number;
 };
 
 /** The apply-gates part of /settings. Ranges follow the plan: 26 planned days, 58 problems, rubric 1 to 4. */
@@ -91,6 +93,10 @@ export function parseGateForm(form: Form): { ok: true; value: GateSettings } | {
     bDesignRounds: num("bDesignRounds", 1, 14),
     bDesignAverage: num("bDesignAverage", 1, 4, false),
   };
+  const weeklyAppTarget = num("weeklyAppTarget", 1, 30);
   if (Object.keys(errors).length) return { ok: false, errors };
-  return { ok: true, value: { gateThresholds, resumeUpdated: form.resumeUpdated === "on", phase2Started: form.phase2Started === "on" } };
+  return {
+    ok: true,
+    value: { gateThresholds, resumeUpdated: form.resumeUpdated === "on", phase2Started: form.phase2Started === "on", weeklyAppTarget },
+  };
 }

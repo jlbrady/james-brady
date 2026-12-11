@@ -85,19 +85,33 @@ describe("parseSettingsForm", () => {
 describe("parseGateForm", () => {
   it("reads thresholds and the two manual checks", () => {
     expect(
-      parseGateForm({ aDays: "10", aStories: "5", bProblems: "40", bDesignRounds: "2", bDesignAverage: "3.5", resumeUpdated: "on" }),
+      parseGateForm({ aDays: "10", aStories: "5", bProblems: "40", bDesignRounds: "2", bDesignAverage: "3.5", weeklyAppTarget: "5", resumeUpdated: "on" }),
     ).toEqual({
       ok: true,
       value: {
         gateThresholds: { aDays: 10, aStories: 5, bProblems: 40, bDesignRounds: 2, bDesignAverage: 3.5 },
         resumeUpdated: true,
         phase2Started: false,
+        weeklyAppTarget: 5,
       },
     });
   });
   it("keeps numbers in range", () => {
-    const r = parseGateForm({ aDays: "40", aStories: "x", bProblems: "59", bDesignRounds: "0", bDesignAverage: "4.5" });
+    const r = parseGateForm({ aDays: "40", aStories: "x", bProblems: "59", bDesignRounds: "0", bDesignAverage: "4.5", weeklyAppTarget: "5" });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(Object.keys(r.errors).sort()).toEqual(["aDays", "aStories", "bDesignAverage", "bDesignRounds", "bProblems"]);
+  });
+});
+
+describe("parseGateForm weekly target", () => {
+  const ok = { aDays: "12", aStories: "5", bProblems: "45", bDesignRounds: "2", bDesignAverage: "3" };
+  it("reads the weekly application target", () => {
+    const r = parseGateForm({ ...ok, weeklyAppTarget: "4" });
+    expect(r.ok && r.value.weeklyAppTarget).toBe(4);
+  });
+  it("keeps it between 1 and 30", () => {
+    const r = parseGateForm({ ...ok, weeklyAppTarget: "0" });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(Object.keys(r.errors)).toEqual(["weeklyAppTarget"]);
   });
 });

@@ -32,7 +32,7 @@ export default async function SettingsPage() {
           }}
         />
         <div className="mt-8">
-          <GateForm initial={{ ...s.gateThresholds, resumeUpdated: s.resumeUpdated, phase2Started: s.phase2Started }} />
+          <GateForm initial={{ ...s.gateThresholds, resumeUpdated: s.resumeUpdated, phase2Started: s.phase2Started, weeklyAppTarget: s.weeklyAppTarget }} />
         </div>
       </div>
     </main>

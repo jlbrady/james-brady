@@ -12,6 +12,7 @@ type Initial = {
   bDesignAverage: number;
   resumeUpdated: boolean;
   phase2Started: boolean;
+  weeklyAppTarget: number;
 };
 
 const NUMBERS = [
@@ -20,6 +21,7 @@ const NUMBERS = [
   ["bProblems", "Gate B: problems solved", 1, 58, 1],
   ["bDesignRounds", "Gate B: design rounds", 1, 14, 1],
   ["bDesignAverage", "Gate B: design average", 1, 4, 0.1],
+  ["weeklyAppTarget", "Applications a week, once Gate A opens", 1, 30, 1],
 ] as const;
 
 export function GateForm({ initial }: { initial: Initial }) {

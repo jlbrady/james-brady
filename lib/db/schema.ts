@@ -23,6 +23,9 @@ export const dayKind = pgEnum("day_kind", ["full", "min"]);
 export const outcome = pgEnum("outcome", ["solved", "needed_help", "resolved"]);
 export const mockKind = pgEnum("mock_kind", ["coding", "design", "behavioral"]);
 export const mockSource = pgEnum("mock_source", ["self", "peer", "interviewing.io", "formation", "other"]);
+export const companyTier = pgEnum("company_tier", ["A", "B", "C"]);
+export const leetcodeRisk = pgEnum("leetcode_risk", ["low", "medium", "high"]);
+export const appStage = pgEnum("app_stage", ["target", "applied", "recruiter_call", "technical", "onsite", "offer", "closed"]);
 export const emailKind = pgEnum("email_kind", ["evening", "morning_after", "checkin", "partner"]);
 
 export const planItems = pgTable(
@@ -135,6 +138,7 @@ export const settings = pgTable(
       .default({ aDays: 12, aStories: 5, bProblems: 45, bDesignRounds: 2, bDesignAverage: 3 }),
     resumeUpdated: boolean("resume_updated").notNull().default(false),
     phase2Started: boolean("phase2_started").notNull().default(false),
+    weeklyAppTarget: smallint("weekly_app_target").notNull().default(5),
   },
   (t) => [check("settings_single_row", sql`${t.id} = 1`), uniqueIndex("settings_public_slug").on(t.publicSlug)],
 );
@@ -190,3 +194,57 @@ export const stories = pgTable("stories", {
   timeAway: boolean("time_away").notNull().default(false),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Target companies, seeded from the gate table in PLAN.md. */
+export const companies = pgTable("companies", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  name: text("name").notNull().unique(),
+  tier: companyTier("tier").notNull(),
+  leetcodeRisk: leetcodeRisk("leetcode_risk").notNull(),
+  format: text("format").notNull().default(""),
+  evidence: text("evidence").notNull().default(""),
+  url: text("url").notNull().default(""),
+  notes: text("notes").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** One card on the applications board. */
+export const applications = pgTable(
+  "applications",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    companyId: integer("company_id")
+      .notNull()
+      .references(() => companies.id, { onDelete: "restrict" }),
+    role: text("role").notNull().default(""),
+    url: text("url").notNull().default(""),
+    source: text("source").notNull().default(""),
+    stage: appStage("stage").notNull().default("target"),
+    appliedOn: text("applied_on"),
+    nextStep: text("next_step").notNull().default(""),
+    nextStepOn: text("next_step_on"),
+    /** Keyed by RECRUITER_QUESTIONS key. */
+    recruiterAnswers: jsonb("recruiter_answers").$type<Record<string, { done: boolean; note: string }>>().notNull().default({}),
+    notes: text("notes").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check("applications_applied_on", isDay(t.appliedOn)),
+    check("applications_next_step_on", isDay(t.nextStepOn)),
+    index("applications_company_idx").on(t.companyId),
+  ],
+);
+
+/** Phase 2 set-up tasks, seeded with fixed ids. */
+export const phase2Tasks = pgTable(
+  "phase2_tasks",
+  {
+    id: text("id").primaryKey(),
+    position: smallint("position").notNull(),
+    title: text("title").notNull(),
+    note: text("note").notNull().default(""),
+    doneOn: text("done_on"),
+  },
+  (t) => [check("phase2_tasks_done_on", isDay(t.doneOn))],
+);
