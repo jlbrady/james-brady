@@ -57,6 +57,17 @@ export const PROJECTS: Project[] = [
     status: "live",
     featured: true,
   },
+  {
+    slug: "overhead",
+    name: "Overhead",
+    tagline: "What plane am I looking at, and where is it going?",
+    description:
+      "I point the dial the way I'm facing, and it lists the planes in that part of the sky with their airline, route and where to look. It filters live ADS-B positions by distance, view and height above the horizon, and flags routes the plane clearly isn't flying, since callsign databases go stale.",
+    tech: ["Python", "FastAPI", "httpx", "pytest", "TypeScript", "Vite", "Tailwind", "Leaflet", "Vercel"],
+    links: { live: "https://planes.jamesbrady.dev", repos: [{ label: "Source", url: "https://github.com/jlbrady/overhead" }] },
+    status: "live",
+    featured: true,
+  },
 ];
 
 /** Up to three featured projects, in file order. */

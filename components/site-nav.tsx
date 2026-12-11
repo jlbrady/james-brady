@@ -10,6 +10,7 @@ export const SITE_NAV = [
   { href: "/", label: "James Brady" },
   { href: "/projects", label: "Projects" },
   { href: "https://prep.jamesbrady.dev", label: "Prep" },
+  { href: "https://planes.jamesbrady.dev", label: "Overhead" },
 ] as const;
 
 /** Matches components/nav.tsx: same rule, link styles and active underline. */
@@ -30,11 +31,11 @@ export function SiteNav() {
         <Link
           href={home.href}
           aria-current={path === "/" ? "page" : undefined}
-          className="py-4 font-display text-lg font-semibold tracking-tight text-ink no-underline"
+          className="py-4 font-display text-lg font-semibold tracking-tight text-ink no-underline max-[700px]:pb-1"
         >
           {home.label}
         </Link>
-        <nav aria-label="Main" className="min-w-0">
+        <nav aria-label="Main" className="min-w-0 max-[700px]:w-full">
           <ul ref={list} className="relative flex gap-6 overflow-x-auto [scrollbar-width:none]">
             {sections.map((n) => {
               const active = path === n.href || path.startsWith(`${n.href}/`);
