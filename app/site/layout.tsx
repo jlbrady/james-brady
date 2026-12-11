@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -23,6 +24,8 @@ export default function SiteLayout({ children }: LayoutProps<"/site">) {
       <SiteNav />
       {children}
       <SiteFooter />
+      {/* Vercel Web Analytics: cookieless page views for the public site only, not the tracker. */}
+      <Analytics />
     </>
   );
 }

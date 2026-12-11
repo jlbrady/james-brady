@@ -65,6 +65,8 @@ function isAsset(pathname: string): boolean {
   return (
     pathname.startsWith("/_next/") ||
     pathname.startsWith("/__next") ||
+    // Vercel's own endpoints, such as Web Analytics (/_vercel/insights/*).
+    pathname.startsWith("/_vercel/") ||
     pathname === "/favicon.ico" ||
     // One robots.txt (app/robots.ts) for every host: nothing is crawled.
     pathname === "/robots.txt"
