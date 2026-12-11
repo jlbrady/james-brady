@@ -1,0 +1,82 @@
+import { Fragment } from "react";
+import { dayStatus, type DayStatus } from "@/lib/domain/calendar";
+import { longDate, planDays, shortDate, WEEKDAYS } from "@/lib/domain/dates";
+import type { Day, Logs, Plan } from "@/lib/domain/types";
+
+const LABEL: Record<DayStatus, string> = {
+  full: "Full",
+  min: "25 min",
+  missed: "Missed",
+  holiday: "Off",
+  weekend: "Optional",
+  open: "",
+};
+
+type Props = {
+  plan: Plan;
+  logs: Logs;
+  today: Day;
+  selected: Day;
+  onSelect: (day: Day) => void;
+};
+
+export function Calendar({ plan, logs, today, selected, onSelect }: Props) {
+  return (
+    <div>
+      <div
+        role="group"
+        aria-label="Six week calendar"
+        className="grid grid-cols-[3.6em_repeat(7,minmax(0,1fr))] gap-1.5 max-[520px]:grid-cols-[2.4em_repeat(7,minmax(0,1fr))] max-[520px]:gap-1"
+      >
+        <div />
+        {WEEKDAYS.map((d) => (
+          <div key={d} className="text-center text-[13px] text-mut">
+            {d}
+          </div>
+        ))}
+        {planDays(plan).map(({ day, week, dow }) => {
+          const status = dayStatus(day, today, logs, plan);
+          const holiday = plan.holidays[day];
+          const cls = ["cell", status, day === today && "today", day === selected && "selected"]
+            .filter(Boolean)
+            .join(" ");
+          return (
+            <Fragment key={day}>
+              {dow === 0 && (
+                <div className="flex flex-col justify-center text-[13px] leading-tight text-mut">
+                  <b className="font-bold text-ink">W{week + 1}</b>
+                  <span className="max-[520px]:hidden">{shortDate(day)}</span>
+                </div>
+              )}
+              <button
+                type="button"
+                className={cls}
+                aria-pressed={day === selected}
+                aria-label={`${longDate(day)}${holiday ? `, ${holiday}` : ""}: ${LABEL[status] || "not logged"}`}
+                onClick={() => onSelect(day)}
+              >
+                <span>{Number(day.slice(8))}</span>
+                <small>{LABEL[status]}</small>
+              </button>
+            </Fragment>
+          );
+        })}
+      </div>
+      <div className="mt-3.5 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-mut">
+        <Swatch className="bg-full">Full session</Swatch>
+        <Swatch className="bg-min">Minimum, 25 min</Swatch>
+        <Swatch className="swatch-holiday">Planned day off</Swatch>
+        <Swatch className="border-2 border-red">Missed weekday</Swatch>
+      </div>
+    </div>
+  );
+}
+
+function Swatch({ className, children }: { className: string; children: string }) {
+  return (
+    <span>
+      <i className={`mr-1.5 inline-block size-3.5 rounded align-[-2px] ${className}`} />
+      {children}
+    </span>
+  );
+}

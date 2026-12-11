@@ -1,20 +1,20 @@
-import { auth, requireOwnerPage, signOut } from "@/lib/auth";
+import { Footer, Rules } from "@/components/static-sections";
+import { Tracker } from "@/components/tracker";
+import { requireOwnerPage } from "@/lib/auth";
+import { loadTracker } from "@/lib/db/queries";
+import { todayET } from "@/lib/domain/dates";
 
 export default async function Home() {
   await requireOwnerPage();
-  const session = await auth();
+  const data = await loadTracker();
+  const today = todayET(new Date());
   return (
-    <main className="px-[max(5vw,16px)] py-12">
-      <h1 className="font-display text-4xl tracking-tight">Phase 1 prep tracker</h1>
-      <p className="mt-2 text-mut">Signed in as {session?.user?.name ?? "you"}. The tracker lands here next.</p>
-      <form
-        action={async () => {
-          "use server";
-          await signOut({ redirectTo: "/" });
-        }}
-      >
-        <button className="mt-4 text-sm text-mut underline">Sign out</button>
-      </form>
+    <main>
+      {/* key: a new day remounts the tracker so the selected day moves to the new today */}
+      <Tracker key={today} data={data} today={today}>
+        <Rules />
+      </Tracker>
+      <Footer />
     </main>
   );
 }

@@ -16,40 +16,156 @@
   --font-display: var(--font-display-face), system-ui, sans-serif;
 }
 
-:root {
-  color-scheme: dark;
+/* Base rules sit in a layer so Tailwind utilities can override them. */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background: var(--color-bg);
+  }
+
+  body {
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  * {
+    min-width: 0;
+  }
+
+  a {
+    color: var(--color-min);
+  }
+
+  :where(button, a, textarea, summary):focus-visible {
+    outline: 3px solid var(--color-full);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }
 
-html,
-body {
-  background: var(--color-bg);
-}
+/* Calendar cells: the states from reference/phase1-tracker.html */
+@layer components {
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: clamp(44px, 6.5vw, 64px);
+    padding: 6px 8px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: var(--color-cell);
+    color: var(--color-mut);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      transform 0.25s;
+  }
+  .cell:hover {
+    transform: translateY(-1px);
+  }
+  .cell small {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .cell.open {
+    opacity: 0.75;
+  }
+  .cell.weekend {
+    background: #0f1a46;
+  }
+  .cell.holiday,
+  .swatch-holiday {
+    background: repeating-linear-gradient(135deg, #1f2f80 0 6px, #16225a 6px 12px);
+    color: #c9d0f5;
+  }
+  .cell.full {
+    background: var(--color-full);
+    color: #2b2600;
+  }
+  .cell.min {
+    background: var(--color-min);
+    color: #052a30;
+  }
+  .cell.missed {
+    background: transparent;
+    border-color: var(--color-red);
+    color: #ff9a88;
+  }
+  .cell.today {
+    border-color: var(--color-ink);
+    opacity: 1;
+  }
+  .cell.selected {
+    box-shadow:
+      0 0 0 3px var(--color-bg),
+      0 0 0 5px var(--color-full);
+  }
+  @media (max-width: 520px) {
+    .cell {
+      padding: 4px 5px;
+      border-radius: 8px;
+    }
+    .cell small {
+      display: none;
+    }
+  }
 
-body {
-  color: var(--color-ink);
-  font-size: 16px;
-  line-height: 1.55;
-  overflow-x: clip;
-}
+  .card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    padding: 18px;
+  }
 
-* {
-  min-width: 0;
-}
-
-a {
-  color: var(--color-min);
-}
-
-:where(button, a, textarea, summary):focus-visible {
-  outline: 3px solid var(--color-full);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+  .btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--color-line);
+    background: #0d1740;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--color-line);
+    background: #0d1740;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn.on-full,
+  .btn-sm.on-full {
+    background: var(--color-full);
+    border-color: var(--color-full);
+    color: #2b2600;
+  }
+  .btn.on-min,
+  .btn-sm.on-min {
+    background: var(--color-min);
+    border-color: var(--color-min);
+    color: #052a30;
   }
 }
