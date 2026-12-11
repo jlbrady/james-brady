@@ -23,7 +23,19 @@ export const PROJECTS: Project[] = [
     tagline: "A dashboard for my sports prediction-market research.",
     description:
       "It prices Kalshi contracts against a fair value taken from a sharp sportsbook, and flags where the two disagree. It then paper-trades those edges, so I can see whether they hold up before risking anything.",
-    tech: ["Python"],
+    tech: [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "SQLite",
+      "WebSockets",
+      "pytest",
+      "Docker",
+      "Next.js",
+      "TypeScript",
+      "Material UI",
+      "Kalshi API",
+    ],
     links: {
       live: "https://sillysportsdash.com/",
       repos: [
