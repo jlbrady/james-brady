@@ -62,44 +62,44 @@ M0 is a straight port of the Phase 1 tracker and is the only milestone with a ha
 
 ### M0: port the tracker (Dec 11 to 13)
 
-- [ ] Repo scaffold: lint, typecheck, Vitest, GitHub Actions running all three on every push
-- [ ] Sign-in restricted to your GitHub account
-- [ ] Schema, migrations and seed from the Seed data section (start date Dec 14, end Jan 24, four holidays)
-- [ ] Today panel: log any selected day as Full session or Minimum (25 min), or clear it
-- [ ] Banners: pre-start note before Dec 14, "never miss twice" nudge after a missed weekday, logged, phase done
-- [ ] 6 by 7 calendar grid with the same states as the tracker: full, minimum, missed weekday, optional weekend, holiday
-- [ ] Stats: weekday streak (weekends, holidays and an unlogged today never break it), days shown up vs planned, problems worked of 58, design topics of 14
-- [ ] Week view: problems with LeetCode links and Solved / Needed help buttons, design checkboxes with reading links, Sunday check-in text box
-- [ ] Redo list: problems marked Needed help, due 2 days after the attempt, with a Re-solved button
-- [ ] Import route that accepts the artifact tracker's JSON `{days, probs, sd, notes}`
-- [ ] Deployed on your domain and checked on your phone
+- [x] Repo scaffold: lint, typecheck, Vitest, GitHub Actions running all three on every push
+- [x] Sign-in restricted to your GitHub account
+- [x] Schema, migrations and seed from the Seed data section (start date Dec 14, end Jan 24, four holidays)
+- [x] Today panel: log any selected day as Full session or Minimum (25 min), or clear it
+- [x] Banners: pre-start note before Dec 14, "never miss twice" nudge after a missed weekday, logged, phase done
+- [x] 6 by 7 calendar grid with the same states as the tracker: full, minimum, missed weekday, optional weekend, holiday
+- [x] Stats: weekday streak (weekends, holidays and an unlogged today never break it), days shown up vs planned, problems worked of 58, design topics of 14
+- [x] Week view: problems with LeetCode links and Solved / Needed help buttons, design checkboxes with reading links, Sunday check-in text box
+- [x] Redo list: problems marked Needed help, due 2 days after the attempt, with a Re-solved button
+- [x] Import route that accepts the artifact tracker's JSON `{days, probs, sd, notes}`
+- [x] Deployed on your domain and checked on your phone
 
 **Done when:** logging today takes two taps on a phone, and the streak tests pass for weekends, holidays, an unlogged today and a missed weekday.
 
 ### M1: accountability (Dec 14 to 27, timeboxed)
 
-- [ ] Evening reminder email on planned weekdays when today is not logged
-- [ ] One-tap "log a minimum" link in that email (signed, single use, expires at midnight ET)
-- [ ] Morning-after-a-miss email with the smallest next step
-- [ ] Structured Sunday check-in: went well, stuck, next week, three 1 to 5 confidence ratings; Sunday evening reminder
-- [ ] Public accountability page with an on/off switch
-- [ ] Optional weekly summary email to one accountability partner
-- [ ] Per attempt: minutes taken and whether you talked out loud
+- [x] Evening reminder email on planned weekdays when today is not logged
+- [x] One-tap "log a minimum" link in that email (signed, single use, expires at midnight ET)
+- [x] Morning-after-a-miss email with the smallest next step
+- [x] Structured Sunday check-in: went well, stuck, next week, three 1 to 5 confidence ratings; Sunday evening reminder
+- [x] Public accountability page with an on/off switch
+- [x] Optional weekly summary email to one accountability partner
+- [x] Per attempt: minutes taken and whether you talked out loud
 
 ### M2: confidence evidence (Dec 28 to Jan 10)
 
-- [ ] Mock interview log with rubric scores (coding, design, behavioral)
-- [ ] Evidence board: the metrics in the Confidence section, with trend charts
-- [ ] Readiness gates with progress toward each criterion
-- [ ] Story bank for behavioral answers, including the story for your time away from work
+- [x] Mock interview log with rubric scores (coding, design, behavioral)
+- [x] Evidence board: the metrics in the Confidence section, with trend charts
+- [x] Readiness gates with progress toward each criterion
+- [x] Story bank for behavioral answers, including the story for your time away from work
 
 ### M3: job pipeline (Jan 11 to 24)
 
-- [ ] Companies table seeded from the low-LeetCode research, with tier, LeetCode risk, interview format and evidence
-- [ ] Applications board: Target, Applied, Recruiter call, Technical, Onsite or trial, Offer, Closed
-- [ ] Per application: the five recruiter questions on interview format as a checklist
-- [ ] Weekly application target, shown once Gate A opens
-- [ ] Phase 2 tasks: calm.rocks waitlist, Formation Diagnostic, the end-of-phase mock
+- [x] Companies table seeded from the low-LeetCode research, with tier, LeetCode risk, interview format and evidence
+- [x] Applications board: Target, Applied, Recruiter call, Technical, Onsite or trial, Offer, Closed
+- [x] Per application: the five recruiter questions on interview format as a checklist
+- [x] Weekly application target, shown once Gate A opens
+- [x] Phase 2 tasks: calm.rocks waitlist, Formation Diagnostic, the end-of-phase mock
 
 **Later, only if wanted:** spaced repetition beyond the 2-day redo, a Phase 2 plan builder, import from LeetCode.
 
