@@ -1,19 +1,25 @@
 /**
  * Seed the plan from seed/plan.csv and the Phase 1 settings. Safe to run again:
  * it upserts plan items and settings and never touches logs or attempts.
- * Companies and Phase 2 tasks are only added when missing, so edits made on the
- * site are kept.
+ * Companies and Phase 2 tasks come from private/seed.json, which is git-ignored so the
+ * public repo never names them. On Vercel the file is absent and that step is skipped;
+ * the rows already in the database stay. When present, they are only added when missing,
+ * so edits made on the site are kept.
  * Reads DATABASE_URL from the environment.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { sql } from "drizzle-orm";
 import { createDb } from "../lib/db/client.ts";
 import { companies, phase2Tasks, planItems, settings } from "../lib/db/schema.ts";
 import { parsePlanCsv } from "../lib/domain/csv.ts";
 import { PHASE1 } from "../lib/domain/phase1.ts";
-import { COMPANY_SEED, PHASE2_TASKS } from "../lib/domain/pipeline.ts";
+import { parsePrivateSeed } from "../lib/domain/pipeline.ts";
 
 const items = parsePlanCsv(readFileSync(new URL("../seed/plan.csv", import.meta.url), "utf8"));
+const privateSeedUrl = new URL("../private/seed.json", import.meta.url);
+const privateSeed = existsSync(privateSeedUrl)
+  ? parsePrivateSeed(JSON.parse(readFileSync(privateSeedUrl, "utf8")))
+  : { companies: [], phase2Tasks: [] };
 const { db, client } = createDb();
 
 try {
@@ -35,8 +41,12 @@ try {
   const row = { id: 1, startDate: PHASE1.start, endDate: PHASE1.end, holidays: { ...PHASE1.holidays } };
   await db.insert(settings).values(row).onConflictDoUpdate({ target: settings.id, set: row });
 
-  await db.insert(companies).values(COMPANY_SEED).onConflictDoNothing({ target: companies.name });
-  await db.insert(phase2Tasks).values(PHASE2_TASKS).onConflictDoNothing({ target: phase2Tasks.id });
+  if (privateSeed.companies.length) {
+    await db.insert(companies).values(privateSeed.companies).onConflictDoNothing({ target: companies.name });
+  }
+  if (privateSeed.phase2Tasks.length) {
+    await db.insert(phase2Tasks).values(privateSeed.phase2Tasks).onConflictDoNothing({ target: phase2Tasks.id });
+  }
 
   const [counts] = await db.execute<{ problems: number; design: number; settings: number; companies: number; tasks: number }>(sql`
     select

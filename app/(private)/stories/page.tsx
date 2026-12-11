@@ -10,19 +10,19 @@ import { deleteStory } from "./actions";
 
 export const metadata: Metadata = { title: "Stories · Prep tracker" };
 
-const EMPTY = { title: "", tags: "", situation: "", task: "", action: "", result: "", ready: false, timeAway: false };
+const EMPTY = { title: "", tags: "", situation: "", task: "", action: "", result: "", ready: false, keyStory: false };
 
 export default async function StoriesPage() {
   const [stories, s] = await Promise.all([loadStories(), loadSettings()]);
   const target = (s?.gateThresholds ?? DEFAULT_THRESHOLDS).aStories;
   const ready = stories.filter((x) => x.ready).length;
-  const timeAway = stories.some((x) => x.ready && x.timeAway);
+  const keyStory = stories.some((x) => x.ready && x.keyStory);
 
   return (
     <main className={band}>
       <div className={`${wrap} max-w-[860px]`}>
         <PageTitle
-          lead={`Behavioral answers in STAR form. Gate A asks for ${target} ready, including the one for your time away from work.`}
+          lead={`Behavioral answers in STAR form. Gate A asks for ${target} ready, including your key story.`}
         >
           Story bank
         </PageTitle>
@@ -30,7 +30,7 @@ export default async function StoriesPage() {
           <span>
             <b className="font-display text-3xl text-ink">{ready}</b> <span className="text-mut">of {target} ready</span>
           </span>
-          <span className="self-center text-mut">Time-away story: {timeAway ? "ready" : "not yet"}</span>
+          <span className="self-center text-mut">Key story: {keyStory ? "ready" : "not yet"}</span>
         </p>
 
         <details className="card mb-6" open={stories.length === 0}>
@@ -47,7 +47,7 @@ export default async function StoriesPage() {
                 <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2">
                   <span className="font-semibold">{st.title}</span>
                   <span className="text-sm text-mut">
-                    {[st.ready ? "Ready" : "Draft", st.timeAway && "Time away", st.tags].filter(Boolean).join(" · ")}
+                    {[st.ready ? "Ready" : "Draft", st.keyStory && "Key story", st.tags].filter(Boolean).join(" · ")}
                   </span>
                 </summary>
                 <div className="mt-3">

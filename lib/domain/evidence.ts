@@ -85,9 +85,9 @@ export function confidenceByWeek(checkins: Readonly<Record<number, Checkin | und
   return { coding: pick("confCoding"), design: pick("confDesign"), behavioral: pick("confBehavioral") };
 }
 
-export function storiesReady(stories: readonly { ready: boolean; timeAway: boolean }[]) {
+export function storiesReady(stories: readonly { ready: boolean; keyStory: boolean }[]) {
   return {
     ready: stories.filter((s) => s.ready).length,
-    timeAwayReady: stories.some((s) => s.ready && s.timeAway),
+    keyStoryReady: stories.some((s) => s.ready && s.keyStory),
   };
 }

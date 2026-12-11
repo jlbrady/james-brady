@@ -20,7 +20,7 @@ export default async function EvidencePage() {
   return (
     <main className={band}>
       <div className={`${wrap} grid gap-6`}>
-        <PageTitle lead="Confidence from evidence you can see. Each gate opens a tier of companies, so applying starts on a schedule instead of waiting until it feels right.">
+        <PageTitle lead="Confidence from evidence you can see. Each gate opens a tier of companies.">
           Evidence and gates
         </PageTitle>
 

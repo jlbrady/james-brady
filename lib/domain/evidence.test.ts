@@ -128,14 +128,14 @@ describe("confidenceByWeek", () => {
 });
 
 describe("storiesReady", () => {
-  it("counts ready stories and spots the time-away story", () => {
+  it("counts ready stories and spots the key story", () => {
     expect(
       storiesReady([
-        { ready: true, timeAway: false },
-        { ready: true, timeAway: true },
-        { ready: false, timeAway: false },
+        { ready: true, keyStory: false },
+        { ready: true, keyStory: true },
+        { ready: false, keyStory: false },
       ]),
-    ).toEqual({ ready: 2, timeAwayReady: true });
-    expect(storiesReady([{ ready: false, timeAway: true }])).toEqual({ ready: 0, timeAwayReady: false });
+    ).toEqual({ ready: 2, keyStoryReady: true });
+    expect(storiesReady([{ ready: false, keyStory: true }])).toEqual({ ready: 0, keyStoryReady: false });
   });
 });

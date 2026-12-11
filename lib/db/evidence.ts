@@ -1,4 +1,4 @@
-import { desc } from "drizzle-orm";
+import { asc, desc } from "drizzle-orm";
 import {
   confidenceByWeek,
   designRounds,
@@ -8,12 +8,13 @@ import {
   storiesReady,
 } from "../domain/evidence.ts";
 import { DEFAULT_THRESHOLDS, gates } from "../domain/gates.ts";
+import { namesByTier } from "../domain/pipeline.ts";
 import { problemStatuses } from "../domain/problems.ts";
 import { stats } from "../domain/stats.ts";
 import type { Day } from "../domain/types.ts";
 import { getDb } from "./client.ts";
 import { loadSettings, loadTracker } from "./queries.ts";
-import { mocks, stories } from "./schema.ts";
+import { companies, mocks, stories } from "./schema.ts";
 
 export type MockRow = typeof mocks.$inferSelect;
 export type StoryRow = typeof stories.$inferSelect;
@@ -28,7 +29,13 @@ export async function loadStories(): Promise<StoryRow[]> {
 
 /** Every number on the evidence board, plus the three gates. */
 export async function loadEvidence(today: Day) {
-  const [data, s, mockRows, storyRows] = await Promise.all([loadTracker(), loadSettings(), loadMocks(), loadStories()]);
+  const [data, s, mockRows, storyRows, companyRows] = await Promise.all([
+    loadTracker(),
+    loadSettings(),
+    loadMocks(),
+    loadStories(),
+    getDb().select({ name: companies.name, tier: companies.tier }).from(companies).orderBy(asc(companies.name)),
+  ]);
   const st = stats(today, data.logs, data.plan, data.items, data.attempts, data.designDone);
   const statuses = problemStatuses(data.attempts);
   const problemsSolved = data.items.filter(
@@ -50,9 +57,9 @@ export async function loadEvidence(today: Day) {
       today,
       planEnd: data.plan.end,
       shownUp: st.shownUp,
-      wayfairWriteupDone: data.designDone.includes("sd3"),
+      designWriteupDone: data.designDone.includes("sd3"),
       storiesReady: ready.ready,
-      timeAwayReady: ready.timeAwayReady,
+      keyStoryReady: ready.keyStoryReady,
       resumeUpdated: s?.resumeUpdated ?? false,
       problemsSolved,
       designRounds: rounds.count,
@@ -60,6 +67,7 @@ export async function loadEvidence(today: Day) {
       outsideMocks: mockRows.filter((m) => m.source !== "self").length,
       phase2Started: s?.phase2Started ?? false,
       thresholds,
+      companiesByTier: namesByTier(companyRows),
     }),
   };
 }

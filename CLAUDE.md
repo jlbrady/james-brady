@@ -12,7 +12,9 @@ Personal site for tracking interview prep and a job search. One owner.
 - UI and email copy is calm and encouraging. Never shame a missed day.
 
 ## Workflow
-- Work one milestone at a time from PLAN.md, in checklist order.
+- Work one milestone at a time from private/PLAN.md, in checklist order. private/ is git-ignored and local only:
+  the plan, target companies (private/seed.json) and anything else job-search specific stay there, never in
+  tracked files, because this repo is public. Use made-up names (Acme, Globex) in tests.
 - Run lint, typecheck and tests before every commit.
-- Ask before adding any dependency PLAN.md does not name.
+- Ask before adding any dependency private/PLAN.md does not name.
 - Stop after each checklist group and say what to check on a phone.
